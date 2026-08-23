@@ -1,0 +1,1783 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tubelive v4.1</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- UPDATE BANNER -->
+<div class="update-banner" id="update-banner" style="display:none">
+  <span id="update-banner-msg">🎉 Update available!</span>
+  <div class="update-banner-actions">
+    <button class="btn btn-sm btn-secondary" onclick="viewUpdateDetails()">View Details</button>
+    <button class="btn btn-sm btn-primary" onclick="downloadUpdate()">Download</button>
+    <button class="btn-close-banner" onclick="dismissUpdateBanner()">✕</button>
+  </div>
+</div>
+
+<!-- TITLE BAR -->
+<div class="titlebar" id="titlebar">
+  <div class="titlebar-left drag">
+    <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#ff0000"/><polygon points="9,7 19,12 9,17" fill="white"/></svg>
+    <span class="titlebar-title">Tubelive v4.1</span>
+  </div>
+  <div class="titlebar-drag drag"></div>
+  <div class="titlebar-controls">
+    <button class="tb-btn notification-btn" onclick="toggleNotificationCenter()" title="Notifications">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="notification-badge" id="notification-badge" style="display:none">0</span>
+    </button>
+    <button class="tb-btn theme-btn" onclick="toggleThemeUI()" title="Toggle Theme" id="theme-toggle-btn">🌙</button>
+    <button class="tb-btn minimize" onclick="window.api.minimize()">─</button>
+    <button class="tb-btn maximize" onclick="window.api.maximize()">□</button>
+    <button class="tb-btn close-btn" onclick="window.api.close()">✕</button>
+  </div>
+</div>
+
+<div class="app-layout">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">
+      <img src="assets/icon.svg" alt="Tubelive Logo" class="logo-image">
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">Tubelive</div>
+      <div class="brand-sub">By SatrioedaN</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" data-page="streams" onclick="navigate('streams')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.5 19.5a10 10 0 000-15M4.5 4.5a10 10 0 000 15M16.5 16.5a6 6 0 000-9M7.5 7.5a6 6 0 000 9"/></svg>
+      Streams
+    </a>
+    <a class="nav-item" data-page="playlist" onclick="navigate('playlist')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      Playlist
+    </a>
+    <a class="nav-item" data-page="analytics" onclick="navigate('analytics')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      Analytics
+    </a>
+    <a class="nav-item" data-page="health" onclick="navigate('health')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Stream Health
+    </a>
+    <a class="nav-item" data-page="scheduler" onclick="navigate('scheduler')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Scheduler
+    </a>
+    <a class="nav-item" data-page="templates" onclick="navigate('templates')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Templates
+    </a>
+    <a class="nav-item" data-page="scenes" onclick="navigate('scenes')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Scenes
+    </a>
+    <a class="nav-item" data-page="multidash" onclick="navigate('multidash')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="9" height="9" rx="1"/><rect x="13" y="3" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/></svg>
+      Multi Dashboard
+    </a>
+    <a class="nav-item" data-page="tools" onclick="navigate('tools')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      Tools
+    </a>
+    <a class="nav-item" data-page="settings" onclick="navigate('settings')">
+      <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </a>
+  </nav>
+  <div class="sidebar-footer"><div class="version-badge">v4.1</div></div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="content" id="main-content">
+
+<!-- ═══ DASHBOARD ═══ -->
+<section class="page active" id="page-dashboard">
+  <div class="page-header">
+    <div><h1 class="page-title">Dashboard</h1><p class="page-sub">Create instant live stream</p></div>
+    <div class="channel-controls">
+      <div class="channel-select-wrap">
+        <select id="channel-select" onchange="onChannelChange()"><option value="">Belum Ada Channel</option></select>
+        <svg class="select-arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <button class="btn btn-primary" onclick="openAddChannel()">+ TAMBAH CHANNEL</button>
+      <button class="btn btn-danger"  onclick="removeChannel()">HAPUS CHANNEL</button>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-label">Active Streams</div><div class="stat-value" id="stat-active">0</div></div>
+    <div class="stat-card"><div class="stat-label">CPU Usage</div><div class="stat-value" id="stat-cpu">0%</div></div>
+    <div class="stat-card"><div class="stat-label">Memory</div><div class="stat-value" id="stat-mem">0 GB</div></div>
+    <div class="stat-card"><div class="stat-label">Schedules</div><div class="stat-value" id="stat-schedules">0</div></div>
+  </div>
+  <div class="dashboard-grid">
+    <div class="card live-monitor-card">
+      <div class="card-header">
+        <h3>Live Monitor</h3>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="live-indicator" id="live-indicator"><span class="live-dot"></span><span id="live-status-text">Idle</span></div>
+          <div id="viewer-count-widget" style="display:none;font-size:11px;color:var(--text-secondary)">👁 <span id="viewer-count-val">0</span> viewers</div>
+        </div>
+      </div>
+      <div class="log-area" id="log-area">
+        <div class="log-placeholder"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg><p>Belum ada stream aktif</p></div>
+      </div>
+      <div class="active-streams-list" id="active-streams-list"></div>
+    </div>
+    <div class="card create-stream-card">
+      <h3 class="card-title-centered">Create Stream</h3>
+      <div class="form-group"><input class="form-input" id="stream-title" type="text" placeholder="Judul Live"/></div>
+      <div class="form-group"><textarea class="form-input form-textarea" id="stream-desc" placeholder="Deskripsi Live"></textarea></div>
+
+      <div class="form-group">
+        <label class="form-label">Sumber Video</label>
+        <div class="source-toggle-row">
+          <button class="source-btn active" id="src-btn-file"    onclick="setSourceMode('file')">📁 File</button>
+          <button class="source-btn"        id="src-btn-desktop" onclick="setSourceMode('desktop')">🖥 Desktop</button>
+          <button class="source-btn"        id="src-btn-window"  onclick="setSourceMode('window')">🪟 Window</button>
+        </div>
+      </div>
+      <div id="src-file-panel">
+        <div class="form-row">
+          <input class="form-input flex1" id="video-path-display" type="text" placeholder="Pilih file video..." readonly/>
+          <button class="btn-icon" onclick="pickVideo()"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></button>
+        </div>
+        <div class="form-row">
+          <input class="form-input flex1" id="video-path2-display" type="text" placeholder="File video ke-2 (opsional)..." readonly/>
+          <button class="btn-icon" onclick="pickVideo2()"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></button>
+        </div>
+      </div>
+      <div id="src-desktop-panel" style="display:none">
+        <div class="source-info-box">🖥 Merekam seluruh layar desktop</div>
+      </div>
+      <div id="src-window-panel" style="display:none">
+        <div class="form-row" style="gap:6px">
+          <select class="form-select flex1" id="window-list-select"><option value="">Pilih window...</option></select>
+          <button class="btn btn-secondary btn-sm" onclick="refreshWindowList()">🔄</button>
+        </div>
+        <p class="form-hint" style="margin-top:4px">Klik 🔄 untuk memuat daftar window yang terbuka</p>
+      </div>
+
+      <div class="collapsible">
+        <button class="collapsible-btn" onclick="toggleCollapse('overlay-panel')">
+          <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          Overlay Settings
+          <svg class="collapse-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="collapsible-content" id="overlay-panel" style="display:none">
+          <div class="form-group"><input class="form-input" id="crawl-text" type="text" placeholder="Running text / crawl..."/></div>
+          <div class="form-row">
+            <input class="form-input flex1" id="watermark-path-display" type="text" placeholder="Pilih logo/watermark PNG..." readonly/>
+            <button class="btn-icon" onclick="pickWatermark()"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+          </div>
+          <div class="form-row" style="gap:8px">
+            <select class="form-select" id="watermark-pos" style="flex:1">
+              <option value="bottom-right">Kanan Bawah</option>
+              <option value="bottom-left">Kiri Bawah</option>
+              <option value="top-right">Kanan Atas</option>
+              <option value="top-left">Kiri Atas</option>
+              <option value="center">Tengah</option>
+            </select>
+            <div style="flex:1">
+              <label class="form-label" style="font-size:10px">Opacity</label>
+              <input type="range" id="watermark-opacity" min="0" max="100" value="100" style="width:100%"/>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);margin:10px 0 8px;padding-top:8px">
+            <label class="form-label" style="font-size:11px">📝 Subtitle Burn-in</label>
+            <div class="form-row" style="gap:6px;margin-bottom:6px">
+              <input class="form-input flex1" id="subtitle-path-display" type="text" placeholder="Pilih file .srt / .ass..." readonly/>
+              <button class="btn-icon" onclick="pickSubtitleFile()" title="Pilih subtitle">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              </button>
+              <button class="btn-icon btn-danger-soft" onclick="clearSubtitle()" title="Hapus subtitle">✕</button>
+            </div>
+            <div class="form-row" style="gap:8px">
+              <div style="flex:1">
+                <label class="form-label" style="font-size:10px">Font Size</label>
+                <input type="number" class="form-input" id="subtitle-fontsize" value="18" min="10" max="48" style="padding:4px 8px"/>
+              </div>
+              <div style="flex:1">
+                <label class="form-label" style="font-size:10px">Warna</label>
+                <select class="form-select" id="subtitle-fontcolor">
+                  <option value="white">White</option>
+                  <option value="yellow">Yellow</option>
+                  <option value="cyan">Cyan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);margin:10px 0 8px;padding-top:8px">
+            <label class="checkbox-label" style="margin-bottom:8px">
+              <input type="checkbox" id="chroma-key-enabled" onchange="toggleChromaKeyUI()"/>
+              &nbsp;🟢 Chroma Key (Green Screen)
+            </label>
+            <div id="chroma-key-opts" style="display:none">
+              <div class="form-row" style="gap:8px;align-items:center">
+                <label class="form-label" style="font-size:10px;margin:0;flex-shrink:0">Warna:</label>
+                <input type="color" id="chroma-color" value="#00FF00" style="width:40px;height:28px;border:none;background:none;cursor:pointer"/>
+                <span style="font-size:10px;color:var(--text-muted)">(klik untuk pilih warna key)</span>
+              </div>
+              <div class="form-row" style="gap:8px;margin-top:6px">
+                <div style="flex:1">
+                  <label class="form-label" style="font-size:10px">Similarity <span id="chroma-sim-val">0.10</span></label>
+                  <input type="range" id="chroma-similarity" min="1" max="50" value="10" step="1" style="width:100%" oninput="el('chroma-sim-val').textContent=(this.value/100).toFixed(2)"/>
+                </div>
+                <div style="flex:1">
+                  <label class="form-label" style="font-size:10px">Blend <span id="chroma-blend-val">0.05</span></label>
+                  <input type="range" id="chroma-blend" min="0" max="50" value="5" step="1" style="width:100%" oninput="el('chroma-blend-val').textContent=(this.value/100).toFixed(2)"/>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);margin:10px 0 8px;padding-top:8px">
+            <label class="checkbox-label" style="margin-bottom:8px">
+              <input type="checkbox" id="ticker-enabled" onchange="toggleTickerUI()"/>
+              &nbsp;📊 Data Ticker (Live Data)
+            </label>
+            <div id="ticker-opts" style="display:none">
+              <div class="form-group" style="margin-bottom:6px">
+                <input class="form-input" id="ticker-url" type="url" placeholder="URL endpoint (misal: https://api.example.com/price)"/>
+              </div>
+              <div class="form-row" style="gap:8px;margin-bottom:6px">
+                <div style="flex:1">
+                  <label class="form-label" style="font-size:10px">JSON Key (dot path)</label>
+                  <input class="form-input" id="ticker-jsonkey" type="text" placeholder="data.price"/>
+                </div>
+                <div style="flex:1">
+                  <label class="form-label" style="font-size:10px">Refresh (detik)</label>
+                  <input type="number" class="form-input" id="ticker-interval" value="10" min="5" max="300" style="padding:4px 8px"/>
+                </div>
+              </div>
+              <div class="form-row" style="gap:8px;margin-bottom:6px">
+                <div style="flex:1">
+                  <label class="form-label" style="font-size:10px">Prefix</label>
+                  <input class="form-input" id="ticker-prefix" type="text" placeholder="BTC: $"/>
+                </div>
+                <div style="flex:1">
+                  <label class="form-label" style="font-size:10px">Suffix</label>
+                  <input class="form-input" id="ticker-suffix" type="text" placeholder=" USD"/>
+                </div>
+              </div>
+              <div class="form-row" style="gap:8px">
+                <select class="form-select" id="ticker-position" style="flex:1">
+                  <option value="bottom">Bawah</option>
+                  <option value="top">Atas</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" onclick="toggleTickerActive()" id="ticker-toggle-btn">▶ Mulai Ticker</button>
+              </div>
+              <div id="ticker-status-display" style="display:none;margin-top:6px;font-size:10px;color:var(--text-muted)">Ticker aktif</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Sumber Audio</label>
+        <select class="form-select" id="audio-source" onchange="onAudioSourceChange()">
+          <option value="file">File Audio (dari video)</option>
+          <option value="mic">Microphone</option>
+          <option value="mix">Mix (File + Mic)</option>
+        </select>
+      </div>
+      <div class="form-group" id="mic-device-row" style="display:none">
+        <select class="form-select" id="mic-device"><option value="">Pilih microphone...</option></select>
+        <button class="btn btn-secondary btn-sm" onclick="refreshAudioDevices()" style="margin-top:4px">Refresh Devices</button>
+      </div>
+
+      <div class="collapsible">
+        <button class="collapsible-btn" onclick="toggleCollapse('bgm-panel')">
+          🎵 BGM (Background Music)
+          <svg class="collapse-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="collapsible-content" id="bgm-panel" style="display:none">
+          <div class="form-row" style="margin-bottom:6px">
+            <input class="form-input flex1" id="bgm-path-display" type="text" placeholder="Pilih file BGM (mp3/aac/ogg)..." readonly/>
+            <button class="btn-icon" onclick="pickBGM()"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+          </div>
+          <div class="form-row" style="gap:8px;align-items:center">
+            <div style="flex:1">
+              <label class="form-label" style="font-size:10px">Volume BGM <span id="bgm-vol-val">30%</span></label>
+              <input type="range" id="bgm-volume" min="0" max="200" value="30" step="5" style="width:100%" oninput="el('bgm-vol-val').textContent=this.value+'%'"/>
+            </div>
+            <div style="flex:1">
+              <label class="form-label" style="font-size:10px">Volume Video <span id="bgm-file-vol-val">100%</span></label>
+              <input type="range" id="bgm-file-volume" min="0" max="200" value="100" step="5" style="width:100%" oninput="el('bgm-file-vol-val').textContent=this.value+'%'"/>
+            </div>
+          </div>
+          <label class="checkbox-label" style="margin-top:6px"><input type="checkbox" id="bgm-loop" checked/>&nbsp; Loop BGM</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <select class="form-select" id="aspect-ratio">
+          <option value="9:16">Vertical 9:16</option>
+          <option value="16:9">Landscape 16:9</option>
+          <option value="1:1">Square 1:1</option>
+          <option value="4:3">Standard 4:3</option>
+        </select>
+      <div class="form-group">
+        <label class="form-label" data-i18n="quality.preset_label">Quality Preset</label>
+        <div class="form-row" style="gap:6px;align-items:center">
+          <select class="form-select flex1" id="quality-preset-select" onchange="applyQualityPreset(this.value)">
+            <option value="">-- Select Preset --</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="showQualityPresetComparison()" title="Compare presets">📊</button>
+          <button class="btn btn-secondary btn-sm" onclick="showQuickSetupWizard()" title="Quick Setup Wizard">🪄</button>
+        </div>
+        <div id="bandwidth-info" class="form-hint" style="display:none;margin-top:4px;font-size:10px"></div>
+      </div>
+      </div>
+      <div class="form-group">
+        <div class="form-row" style="gap:6px;align-items:center">
+          <select class="form-select flex1" id="quality">
+            <option value="4K">4K</option>
+            <option value="1080p" selected>1080p</option>
+            <option value="720p">720p</option>
+            <option value="480p">480p</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="runBandwidthTest()" id="bwtest-btn" title="Test encode speed untuk kualitas ini">🔍 Test</button>
+        </div>
+        <div id="bwtest-result" class="bwtest-result" style="display:none"></div>
+      </div>
+      <div class="form-group"><input class="form-input" id="duration" type="number" placeholder="Durasi menit (0 = tak terbatas)" min="0"/></div>
+      <div class="form-group checkbox-row">
+        <label class="checkbox-label"><input type="checkbox" id="loop-video" checked/><span class="checkmark"></span> Loop Video</label>
+      </div>
+
+      <div class="collapsible">
+        <button class="collapsible-btn" onclick="toggleCollapse('record-panel')">
+          ⏺ Record Lokal
+          <svg class="collapse-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="collapsible-content" id="record-panel" style="display:none">
+          <label class="checkbox-label" style="margin-bottom:8px">
+            <input type="checkbox" id="record-enabled" onchange="onRecordToggle()"/>
+            &nbsp; Rekam ke file lokal sekaligus streaming
+          </label>
+          <div id="record-opts" style="display:none">
+            <div class="form-row" style="gap:6px;margin-bottom:6px">
+              <input class="form-input flex1" id="record-dir-display" type="text" placeholder="Folder rekaman..." readonly/>
+              <button class="btn btn-secondary btn-sm" onclick="pickRecordDir()">📁</button>
+            </div>
+            <div class="form-row" style="gap:8px">
+              <div style="flex:1">
+                <label class="form-label" style="font-size:10px">Format</label>
+                <select class="form-select" id="record-format">
+                  <option value="mp4">MP4</option>
+                  <option value="mkv">MKV</option>
+                  <option value="ts">TS</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-hint">File akan disimpan otomatis dengan nama stream + timestamp</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <button class="collapsible-btn" onclick="toggleCollapse('abr-panel')">
+          📶 Adaptive Bitrate (ABR)
+          <svg class="collapse-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="collapsible-content" id="abr-panel" style="display:none">
+          <label class="checkbox-label" style="margin-bottom:8px">
+            <input type="checkbox" id="abr-enabled"/>
+            &nbsp; Aktifkan Adaptive Bitrate otomatis
+          </label>
+          <div class="form-hint" style="margin-bottom:8px">Bitrate akan turun otomatis saat koneksi lemah, dan naik kembali saat stabil.</div>
+          <div class="form-row" style="gap:8px;margin-bottom:6px">
+            <div style="flex:1">
+              <label class="form-label" style="font-size:10px">Min Bitrate (kbps)</label>
+              <input type="number" class="form-input" id="abr-min-kbps" value="1000" min="300" max="10000" step="100"/>
+            </div>
+            <div style="flex:1">
+              <label class="form-label" style="font-size:10px">Step Turun/Naik (kbps)</label>
+              <input type="number" class="form-input" id="abr-step-kbps" value="500" min="100" max="2000" step="100"/>
+            </div>
+          </div>
+          <div id="abr-status-panel" style="display:none;margin-top:8px;padding:8px;background:var(--bg-input);border-radius:6px;font-size:11px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="color:var(--text-secondary)">Status ABR:</span>
+              <span id="abr-status-badge" class="badge badge-live">Aktif</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+              <span style="color:var(--text-muted)">Bitrate saat ini:</span>
+              <span id="abr-current-kbps" style="color:var(--text-primary);font-weight:600">-- kbps</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:2px">
+              <span style="color:var(--text-muted)">Avg Speed:</span>
+              <span id="abr-avg-speed" style="color:var(--text-primary)">--</span>
+            </div>
+            <div id="abr-last-action" style="margin-top:4px;color:var(--text-muted);font-style:italic"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:4px">
+        <div style="display:flex;gap:6px;align-items:center">
+          <select class="form-select flex1" id="desc-tpl-select" onchange="if(this.value) useDescTemplate(this.value)"><option value="">-- Template deskripsi --</option></select>
+          <button class="btn btn-secondary btn-sm" onclick="openNewDescTemplate()" title="Buat template baru">+</button>
+        </div>
+      </div>
+      <div class="collapsible">
+        <button class="collapsible-btn" onclick="toggleCollapse('intro-panel')">
+          🎬 Intro / Outro Video
+          <svg class="collapse-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="collapsible-content" id="intro-panel" style="display:none">
+          <div class="form-row" style="gap:6px;margin-bottom:6px">
+            <input class="form-input flex1" id="intro-path-display" type="text" placeholder="Intro video (opsional)..." readonly/>
+            <button class="btn-icon" onclick="pickIntroVideo()" title="Pilih intro">🎬</button>
+          </div>
+          <div class="form-row" style="gap:6px;margin-bottom:6px">
+            <input class="form-input flex1" id="outro-path-display" type="text" placeholder="Outro video (opsional)..." readonly/>
+            <button class="btn-icon" onclick="pickOutroVideo()" title="Pilih outro">🎬</button>
+          </div>
+          <div id="intro-status" style="font-size:11px;color:var(--text-muted);min-height:14px"></div>
+          <p class="form-hint">Intro dimainkan sebelum stream utama. Outro dimainkan setelah stream selesai.</p>
+        </div>
+      </div>
+      <div class="collapsible">
+        <button class="collapsible-btn" onclick="toggleCollapse('overlay-editor-panel')">
+          🎚 Preview Overlay
+          <svg class="collapse-arrow" viewBox="0 0 24 24" width="12" height="12"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="collapsible-content" id="overlay-editor-panel" style="display:none">
+          <div class="overlay-preview-container">
+            <div id="overlay-preview-placeholder" style="text-align:center;padding:20px;color:var(--text-muted);font-size:11px">Klik Refresh untuk generate preview overlay</div>
+            <img id="overlay-preview-img" style="display:none;width:100%;border-radius:4px;border:1px solid var(--border)" alt="Overlay Preview"/>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="overlay-preview-btn" onclick="refreshOverlayPreview()" style="margin-top:8px;width:100%">🔄 Refresh Preview</button>
+          <p class="form-hint">Preview menggunakan frame dari video yang dipilih dengan overlay saat ini</p>
+        </div>
+      </div>
+      <div class="form-row" style="gap:8px;margin-bottom:8px">
+        <button class="btn btn-secondary btn-sm flex1" onclick="saveAsTemplate()">💾 Simpan Template</button>
+        <button class="btn btn-secondary btn-sm flex1" onclick="openLoadTemplate()">📂 Load Template</button>
+      </div>
+      <div class="form-row" style="gap:8px;margin-bottom:8px">
+        <button class="btn btn-secondary btn-sm flex1" onclick="startPreviewUI()" id="preview-btn" title="Preview video sebelum streaming">👁 Preview</button>
+        <button class="btn btn-secondary btn-sm flex1" onclick="stopPreviewUI()" id="preview-stop-btn" title="Stop preview" style="display:none">⏹ Stop Preview</button>
+        <button class="btn btn-secondary btn-sm flex1" onclick="clipSaveUI()" title="Simpan clip dari buffer">✂ Save Clip</button>
+      </div>
+      <button class="btn btn-start" onclick="startLive()"><svg viewBox="0 0 24 24" width="16" height="16"><polygon points="5,3 19,12 5,21"/></svg> START LIVE</button>
+      <button class="btn btn-stop-all" onclick="stopAll()"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="4" y="4" width="16" height="16" rx="2"/></svg> STOP ALL</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STREAMS ═══ -->
+<section class="page" id="page-streams">
+  <div class="page-header">
+    <div><h1 class="page-title">Streams</h1><p class="page-sub">Kelola stream aktif</p></div>
+    <button class="btn btn-primary" onclick="navigate('dashboard')">+ Buat Stream Baru</button>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <h3 style="margin-bottom:12px;font-size:14px">Stream Aktif</h3>
+    <div id="streams-list-container">
+      <div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg><p>Tidak ada stream aktif</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:4px;font-size:14px">🚀 Simulcast — Stream ke Banyak Platform</h3>
+    <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Pilih channels. F30: tiap channel bisa punya quality berbeda.</p>
+    <div id="simulcast-channels-grid" class="simulcast-grid"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+      <button class="btn btn-primary" onclick="startSimulcastUI()">🔴 START SIMULCAST</button>
+      <button class="btn btn-danger"  onclick="stopSimulcastUI()">⏹ STOP SIMULCAST</button>
+      <span id="simulcast-status" style="font-size:11px;color:var(--text-muted)"></span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-bottom:4px;font-size:14px">🔀 RTMP Relay — Terima dari OBS</h3>
+    <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Terima stream dari OBS/software lain, teruskan ke YouTube/platform lain.</p>
+    <div class="form-row" style="gap:8px;margin-bottom:8px">
+      <div style="flex:1">
+        <label class="form-label" style="font-size:10px">Port</label>
+        <input type="number" class="form-input" id="relay-port" value="1935" min="1024" max="65535"/>
+      </div>
+      <div style="flex:1">
+        <label class="form-label" style="font-size:10px">Stream Key</label>
+        <input class="form-input" id="relay-stream-key" type="text" value="stream" placeholder="stream"/>
+      </div>
+    </div>
+    <div style="margin-bottom:8px">
+      <label class="form-label" style="font-size:11px">Target Relay (gunakan channels yang dipilih di Simulcast)</label>
+    </div>
+    <div class="form-row" style="gap:8px;align-items:center">
+      <button class="btn btn-primary btn-sm" onclick="relayStartUI()">▶ Mulai Relay</button>
+      <button class="btn btn-danger btn-sm" onclick="relayStopUI()">⏹ Stop Relay</button>
+      <span id="relay-status-text" style="font-size:11px;color:var(--text-muted)">Tidak aktif</span>
+    </div>
+    <div id="relay-ingest-url" style="display:none;margin-top:8px">
+      <label class="form-label" style="font-size:10px">Ingest URL (masukkan ke OBS):</label>
+      <div class="form-row" style="gap:6px">
+        <input class="form-input flex1" id="relay-ingest-display" type="text" readonly style="font-family:monospace;font-size:11px"/>
+        <button class="btn btn-secondary btn-sm" onclick="copyRelayUrl()">📋 Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCENES ═══ -->
+<section class="page" id="page-scenes">
+  <div class="page-header">
+    <div><h1 class="page-title">Scenes</h1><p class="page-sub">Konfigurasi scene — switch stream dengan cepat</p></div>
+    <button class="btn btn-primary" onclick="openSaveSceneModal()">+ Simpan Scene Ini</button>
+  </div>
+  <div id="scenes-grid" class="scene-grid"></div>
+  <div class="empty-state" id="scenes-empty" style="display:none">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    <p>Belum ada scene. Simpan konfigurasi dashboard sebagai scene pertama.</p>
+  </div>
+</section>
+
+<!-- ═══ PLAYLIST ═══ -->
+<section class="page" id="page-playlist">
+  <div class="page-header">
+    <div><h1 class="page-title">Playlist</h1><p class="page-sub">Video queue yang dimainkan otomatis</p></div>
+    <button class="btn btn-primary" onclick="openModal('modal-playlist')">+ Buat Playlist</button>
+  </div>
+  <div id="playlist-list-container">
+    <div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><p>Belum ada playlist</p></div>
+  </div>
+</section>
+
+<!-- ═══ ANALYTICS ═══ -->
+<section class="page" id="page-analytics">
+  <div class="page-header">
+    <div><h1 class="page-title">Analytics</h1><p class="page-sub">Statistik & riwayat stream</p></div>
+    <button class="btn btn-secondary" onclick="exportHistoryCSV()">📥 Export CSV</button>
+  </div>
+  <div class="stats-row" style="margin-bottom:16px">
+    <div class="stat-card"><div class="stat-label">Total Streams</div><div class="stat-value" id="stat-total-streams">0</div></div>
+    <div class="stat-card"><div class="stat-label">Total Durasi</div><div class="stat-value" id="stat-total-duration">0 mnt</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Bitrate</div><div class="stat-value" id="stat-avg-bitrate">0 kbps</div></div>
+    <div class="stat-card"><div class="stat-label">CPU Peak</div><div class="stat-value" id="stat-cpu-peak">0%</div></div>
+  </div>
+  <div class="stats-row" style="margin-bottom:16px">
+    <div class="stat-card"><div class="stat-label">Success Rate</div><div class="stat-value" id="ana-success-rate">-</div></div>
+    <div class="stat-card"><div class="stat-label">Avg Durasi</div><div class="stat-value" id="ana-avg-duration">-</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap">
+      <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">Tampilkan:</span>
+      <button class="btn ana-tab active" data-mode="streams"  onclick="switchAnalyticsChart('streams')">Streams/Hari</button>
+      <button class="btn ana-tab"        data-mode="duration" onclick="switchAnalyticsChart('duration')">Avg Durasi</button>
+      <button class="btn ana-tab"        data-mode="heatmap"  onclick="switchAnalyticsChart('heatmap')">Jam Aktif</button>
+    </div>
+    <canvas id="ana-streams-chart" style="width:100%;height:140px;display:block"></canvas>
+    <canvas id="ana-heatmap-chart" style="width:100%;height:60px;display:block;margin-top:8px"></canvas>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+    <div class="card">
+      <h3 style="font-size:13px;margin-bottom:8px">🏆 Top Channels</h3>
+      <div id="ana-top-channels"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:13px;margin-bottom:8px">📊 Distribusi Kualitas</h3>
+      <div id="ana-quality-distrib"></div>
+      <div style="margin-top:8px"><div id="ana-status-breakdown" style="display:flex;gap:4px;flex-wrap:wrap"></div></div>
+    </div>
+  </div>
+  <div class="charts-row">
+    <div class="card chart-card">
+      <h3 style="font-size:13px;margin-bottom:8px">CPU &amp; RAM Usage</h3>
+      <canvas id="sys-chart" width="560" height="180" style="width:100%;height:180px"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h3 style="font-size:13px;margin-bottom:8px">Bitrate Realtime</h3>
+      <canvas id="bitrate-chart" width="560" height="120" style="width:100%;height:120px"></canvas>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:14px;margin-bottom:12px">Riwayat Stream</h3>
+    <div id="history-container">
+      <div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><p>Belum ada riwayat stream</p></div>
+    </div>
+    <button class="btn btn-danger btn-sm" style="margin-top:12px" onclick="clearHistory()">🗑 Hapus Semua Riwayat</button>
+  </div>
+</section>
+
+<!-- ═══ SCHEDULER ═══ -->
+<section class="page" id="page-scheduler">
+  <div class="page-header">
+    <div><h1 class="page-title">Scheduler</h1><p class="page-sub">Jadwalkan stream otomatis</p></div>
+    <button class="btn btn-primary" onclick="openAddSchedule()">+ Tambah Jadwal</button>
+  </div>
+  <div class="card">
+
+<!-- ═══ STREAM HEALTH ═══ -->
+<section class="page" id="page-health">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Stream Health Dashboard</h1>
+      <p class="page-sub">Real-time monitoring & diagnostics</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary" onclick="exportHealthReport()">📊 Export Report</button>
+      <button class="btn btn-secondary" onclick="openHealthSettings()">⚙ Thresholds</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="form-row" style="align-items:center;gap:12px">
+      <label class="form-label" style="margin:0;flex-shrink:0">Monitor Stream:</label>
+      <select class="form-select" id="health-stream-select" onchange="switchHealthStream(this.value)" style="flex:1;max-width:400px">
+        <option value="">No active streams</option>
+      </select>
+      <div id="health-auto-refresh" style="display:flex;align-items:center;gap:6px">
+        <label class="checkbox-label" style="margin:0">
+          <input type="checkbox" id="health-auto-refresh-toggle" checked onchange="toggleHealthAutoRefresh()"/>
+          Auto-refresh
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <h3 style="margin:0">Overall Health Score</h3>
+      <div id="health-score-badge" class="badge badge-excellent">Excellent</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:24px">
+      <div style="position:relative;width:120px;height:120px">
+        <svg viewBox="0 0 120 120" style="transform:rotate(-90deg)">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="var(--border)" stroke-width="12"/>
+          <circle id="health-score-circle" cx="60" cy="60" r="54" fill="none" stroke="var(--accent-green)" stroke-width="12" 
+                  stroke-dasharray="339.292" stroke-dashoffset="0" stroke-linecap="round"
+                  style="transition:stroke-dashoffset 0.5s ease,stroke 0.5s ease"/>
+        </svg>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+          <div id="health-score-value" style="font-size:32px;font-weight:700;color:var(--text-primary)">--</div>
+          <div style="font-size:11px;color:var(--text-muted)">/ 100</div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div class="health-breakdown">
+          <div class="health-breakdown-item">
+            <span>Bitrate Stability</span>
+            <div class="health-bar"><div id="health-bar-bitrate" class="health-bar-fill" style="width:0%"></div></div>
+            <span id="health-val-bitrate">0</span>
+          </div>
+          <div class="health-breakdown-item">
+            <span>FPS Stability</span>
+            <div class="health-bar"><div id="health-bar-fps" class="health-bar-fill" style="width:0%"></div></div>
+            <span id="health-val-fps">0</span>
+          </div>
+          <div class="health-breakdown-item">
+            <span>Dropped Frames</span>
+            <div class="health-bar"><div id="health-bar-dropped" class="health-bar-fill" style="width:0%"></div></div>
+            <span id="health-val-dropped">0</span>
+          </div>
+          <div class="health-breakdown-item">
+            <span>Network Latency</span>
+            <div class="health-bar"><div id="health-bar-latency" class="health-bar-fill" style="width:0%"></div></div>
+            <span id="health-val-latency">0</span>
+          </div>
+          <div class="health-breakdown-item">
+            <span>System Resources</span>
+            <div class="health-bar"><div id="health-bar-resources" class="health-bar-fill" style="width:0%"></div></div>
+            <span id="health-val-resources">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="health-alerts-card" style="margin-bottom:16px;display:none">
+    <h3 style="margin:0 0 12px 0;display:flex;align-items:center;gap:8px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      Active Alerts
+    </h3>
+    <div id="health-alerts-list"></div>
+  </div>
+
+  <div class="health-metrics-grid">
+    <div class="card">
+      <h3 class="card-subtitle">📡 Stream Metrics</h3>
+      <div class="metric-item">
+        <span class="metric-label">Bitrate</span>
+        <span class="metric-value" id="metric-bitrate">-- kbps</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Target Bitrate</span>
+        <span class="metric-value" id="metric-target-bitrate">-- kbps</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">FPS</span>
+        <span class="metric-value" id="metric-fps">-- fps</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Dropped Frames</span>
+        <span class="metric-value" id="metric-dropped">0 (0%)</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Uptime</span>
+        <span class="metric-value" id="metric-uptime">--:--:--</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Data Sent</span>
+        <span class="metric-value" id="metric-data-sent">0 MB</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-subtitle">🌐 Network Metrics</h3>
+      <div class="metric-item">
+        <span class="metric-label">Latency</span>
+        <span class="metric-value" id="metric-latency">-- ms</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Packet Loss</span>
+        <span class="metric-value" id="metric-packet-loss">0%</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Jitter</span>
+        <span class="metric-value" id="metric-jitter">-- ms</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Connection Stability</span>
+        <span class="metric-value" id="metric-stability">100%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-subtitle">💻 System Metrics</h3>
+      <div class="metric-item">
+        <span class="metric-label">CPU Usage</span>
+        <span class="metric-value" id="metric-cpu">0%</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">RAM Usage</span>
+        <span class="metric-value" id="metric-ram">0 MB</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">Encoder Load</span>
+        <span class="metric-value" id="metric-encoder">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="health-charts-grid">
+    <div class="card">
+      <h3 class="card-subtitle">Bitrate Over Time</h3>
+      <canvas id="chart-bitrate" height="200"></canvas>
+    </div>
+    <div class="card">
+      <h3 class="card-subtitle">FPS Over Time</h3>
+      <canvas id="chart-fps" height="200"></canvas>
+    </div>
+    <div class="card">
+      <h3 class="card-subtitle">Network Latency</h3>
+      <canvas id="chart-latency" height="200"></canvas>
+    </div>
+    <div class="card">
+      <h3 class="card-subtitle">System Resources</h3>
+      <canvas id="chart-resources" height="200"></canvas>
+    </div>
+  </div>
+
+  <div id="health-no-stream" class="empty-state">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </svg>
+    <h3>No Active Streams</h3>
+    <p>Start a stream to monitor its health metrics</p>
+  </div>
+</section>
+
+    <div id="schedule-list-container">
+      <div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><p>Belum ada jadwal stream</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TEMPLATES ═══ -->
+<section class="page" id="page-templates">
+  <div class="page-header">
+    <div><h1 class="page-title">Templates</h1><p class="page-sub">Simpan &amp; load konfigurasi stream</p></div>
+    <button class="btn btn-primary" onclick="openModal('modal-save-template')">+ Simpan Template Baru</button>
+  </div>
+  <div id="templates-grid" class="template-grid"></div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:13px;margin-bottom:8px">Import Template dari JSON</h3>
+    <textarea class="form-input form-textarea" id="import-template-json" placeholder='Paste JSON template di sini...' style="min-height:80px;font-family:monospace;font-size:11px"></textarea>
+    <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="importTemplate()">📥 Import Template</button>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="font-size:13px">📝 Template Deskripsi (F38)</h3>
+      <button class="btn btn-primary btn-sm" onclick="openNewDescTemplate()">+ Buat Template</button>
+    </div>
+    <div id="desc-tpl-list"></div>
+  </div>
+</section>
+
+<!-- ═══ SETTINGS ═══ -->
+<section class="page" id="page-settings">
+  <div class="page-header">
+    <div><h1 class="page-title">Settings</h1><p class="page-sub">Konfigurasi aplikasi</p></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('general')">⚙ General</button>
+    <button class="tab-btn" onclick="switchTab('notifications')">🔔 Notifikasi</button>
+    <button class="tab-btn" onclick="switchTab('webhooks')">🔗 Webhooks</button>
+    <button class="tab-btn" onclick="switchTab('ytapi')">▶ YouTube API</button>
+    <button class="tab-btn" onclick="switchTab('hotkeys')">⌨ Hotkeys</button>
+    <button class="tab-btn" onclick="switchTab('chatbot')">🤖 Chat Bot</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-general">
+    <div class="settings-grid">
+      <div class="card settings-card">
+        <h3 class="settings-section-title">FFmpeg</h3>
+        <div class="form-group">
+          <label class="form-label">Path FFmpeg</label>
+          <div class="form-row"><input class="form-input flex1" id="settings-ffmpeg" type="text" placeholder="ffmpeg"/><button class="btn btn-secondary btn-sm" onclick="pickFfmpegPath()">Browse</button></div>
+          <p class="form-hint">Kosongkan jika sudah ada di PATH. Download: <a onclick="window.api.openExternal('https://ffmpeg.org/download.html')" style="color:var(--accent-blue);cursor:pointer">ffmpeg.org</a></p>
+        </div>
+      </div>
+      <div class="card settings-card">
+        <h3 class="settings-section-title">Default Stream</h3>
+        <div class="form-group"><label class="form-label">Default RTMP URL</label><input class="form-input" id="settings-rtmp" type="text" placeholder="rtmp://a.rtmp.youtube.com/live2"/></div>
+        <div class="form-group"><label class="form-label">Default Quality</label><select class="form-select" id="settings-quality"><option>4K</option><option selected>1080p</option><option>720p</option><option>480p</option></select></div>
+        <div class="form-group"><label class="form-label">Default Aspect Ratio</label><select class="form-select" id="settings-aspect"><option>9:16</option><option selected>16:9</option><option>1:1</option><option>4:3</option></select></div>
+      </div>
+      <div class="card settings-card">
+        <h3 class="settings-section-title">Tema</h3>
+        <div class="form-group">
+          <label class="checkbox-label" style="margin-bottom:8px"><input type="radio" name="theme-radio" value="dark" checked onchange="applyThemeFromSettings('dark')"/>&nbsp; 🌙 Dark Mode</label>
+          <label class="checkbox-label"><input type="radio" name="theme-radio" value="light" onchange="applyThemeFromSettings('light')"/>&nbsp; ☀️ Light Mode</label>
+        </div>
+      </div>
+      <div class="card settings-card">
+        <h3 class="settings-section-title">🌐 Bahasa / Language</h3>
+        <div class="form-group">
+          <label class="form-label">Pilih Bahasa / Select Language</label>
+          <select class="form-select" id="language-select" onchange="switchLanguage(this.value)">
+            <option value="id">🇮🇩 Bahasa Indonesia</option>
+            <option value="en">🇬🇧 English</option>
+          </select>
+        </div>
+        <p class="form-hint">Aplikasi akan dimuat ulang dengan bahasa yang dipilih / Application will reload with selected language</p>
+      </div>
+      <div class="card settings-card">
+        <h3 class="settings-section-title">Tentang</h3>
+        <div class="about-info">
+          <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#ff0000"/><polygon points="18,13 38,24 18,35" fill="white"/></svg>
+          <div><div class="about-name">Tubelive v4.1</div><div class="about-by">by @limin</div><div class="about-desc">YouTube Live Stream Manager with 39 power features</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card settings-card" style="margin-top:0">
+      <h3 class="settings-section-title">🌐 Local REST API (F34)</h3>
+      <div class="form-group">
+        <label class="checkbox-label"><input type="checkbox" id="api-enabled-toggle" onchange="toggleLocalApi()"/>&nbsp; Aktifkan Local REST API</label>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Port</label>
+        <input type="number" class="form-input" id="api-port-input" value="7432" min="1024" max="65535" style="width:120px"/>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span id="api-status-badge" class="badge badge-stopped">⚪ Nonaktif</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input class="form-input flex1" id="api-url-display" type="text" readonly style="font-family:monospace;font-size:11px" placeholder="http://127.0.0.1:7432"/>
+        <button class="btn btn-secondary btn-sm" onclick="copyApiUrl()">📋 Copy</button>
+      </div>
+      <p class="form-hint">Kontrol Tubelive dari script/bot/tools lain via HTTP. Hanya accessible dari localhost.</p>
+    </div>
+    <div class="card settings-card">
+      <h3 class="settings-section-title">🚨 Bitrate Alert (F37)</h3>
+      <p class="form-hint" style="margin-bottom:8px">Kirim notifikasi otomatis saat bitrate/FPS turun drastis.</p>
+      <div class="form-row" style="gap:8px">
+        <div style="flex:1">
+          <label class="form-label">Min Bitrate (kbps)</label>
+          <input type="number" class="form-input" id="alert-min-bitrate" placeholder="1000" min="100"/>
+        </div>
+        <div style="flex:1">
+          <label class="form-label">Min FPS</label>
+          <input type="number" class="form-input" id="alert-min-fps" placeholder="20" min="1"/>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="saveBitrateAlertSettings()">💾 Simpan Alert Config</button>
+    </div>
+    <div class="card settings-card backup-manager">
+      <div class="backup-manager-header">
+        <h3 class="settings-section-title">💾 <span data-i18n="recovery.backup.title">Backup Manager</span></h3>
+        <button class="btn btn-primary btn-sm" onclick="createManualBackup()">
+          <span data-i18n="recovery.backup.create">Create Backup</span>
+        </button>
+      </div>
+      <p class="form-hint" style="margin-bottom:12px" data-i18n="recovery.backup.description">
+        Automatic backups are created every 5 minutes during active streams. You can also create manual backups.
+      </p>
+      <div class="backup-list" id="backup-list">
+        <p class="no-backups" data-i18n="recovery.backup.loading">Loading backups...</p>
+      </div>
+    </div>
+    <div class="settings-actions"><button class="btn btn-primary" onclick="saveSettings()">Simpan Settings</button><button class="btn btn-secondary" onclick="resetSettings()">Reset Default</button></div>
+  </div>
+
+  <div class="tab-panel" id="tab-notifications">
+    <div class="settings-grid">
+      <div class="card settings-card">
+        <h3 class="settings-section-title">📱 Telegram Bot</h3>
+        <div class="form-group"><label class="checkbox-label"><input type="checkbox" id="notif-tg-enabled"/>&nbsp; Aktifkan notifikasi Telegram</label></div>
+        <div class="form-group"><label class="form-label">Bot Token</label><input class="form-input" id="notif-tg-token" type="password" placeholder="1234567890:AAAA..."/></div>
+        <div class="form-group"><label class="form-label">Chat ID</label><input class="form-input" id="notif-tg-chatid" type="text" placeholder="-1001234567890"/></div>
+        <button class="btn btn-secondary btn-sm" onclick="testTelegramUI()">📤 Test Kirim Pesan</button>
+      </div>
+      <div class="card settings-card">
+        <h3 class="settings-section-title">💬 Discord Webhook</h3>
+        <div class="form-group"><label class="checkbox-label"><input type="checkbox" id="notif-dc-enabled"/>&nbsp; Aktifkan notifikasi Discord</label></div>
+        <div class="form-group"><label class="form-label">Webhook URL</label><input class="form-input" id="notif-dc-url" type="text" placeholder="https://discord.com/api/webhooks/..."/></div>
+        <button class="btn btn-secondary btn-sm" onclick="testDiscordUI()">📤 Test Kirim Pesan</button>
+      </div>
+    </div>
+    <div class="settings-actions"><button class="btn btn-primary" onclick="saveNotifSettings()">Simpan Notifikasi</button></div>
+  </div>
+
+  <div class="tab-panel" id="tab-webhooks">
+    <div class="card" style="margin-bottom:16px">
+      <h3 style="font-size:13px;margin-bottom:12px">Tambah Webhook Endpoint</h3>
+      <div class="form-group"><label class="form-label">URL</label><input class="form-input" id="wh-url" type="text" placeholder="https://your-server.com/webhook"/></div>
+      <div class="form-group">
+        <label class="form-label">Events</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">
+          <label class="checkbox-label"><input type="checkbox" id="wh-ev-start" value="stream.start" checked/>&nbsp; stream.start</label>
+          <label class="checkbox-label"><input type="checkbox" id="wh-ev-end" value="stream.end" checked/>&nbsp; stream.end</label>
+          <label class="checkbox-label"><input type="checkbox" id="wh-ev-error" value="stream.error" checked/>&nbsp; stream.error</label>
+          <label class="checkbox-label"><input type="checkbox" id="wh-ev-reconnect" value="stream.reconnect"/>&nbsp; stream.reconnect</label>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Secret (HMAC, opsional)</label><input class="form-input" id="wh-secret" type="password" placeholder="my-webhook-secret"/></div>
+      <button class="btn btn-primary btn-sm" onclick="addWebhookUI()">+ Tambah Webhook</button>
+    </div>
+    <div class="card"><h3 style="font-size:13px;margin-bottom:12px">Webhooks Aktif</h3><div id="webhooks-list"></div></div>
+  </div>
+
+  <div class="tab-panel" id="tab-ytapi">
+    <div class="card" style="margin-bottom:16px">
+      <h3 class="settings-section-title">🔑 Autentikasi YouTube</h3>
+      <div class="form-group"><label class="form-label">Client ID</label><input class="form-input" id="yt-client-id" type="text" placeholder="123456789-abc.apps.googleusercontent.com"/></div>
+      <div class="form-group"><label class="form-label">Client Secret</label><input class="form-input" id="yt-client-secret" type="password" placeholder="GOCSPX-..."/></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="connectYouTube()">▶ Connect YouTube Account</button>
+        <button class="btn btn-danger btn-sm" id="yt-logout-btn" onclick="logoutYouTube()" style="display:none">Logout</button>
+        <span id="yt-auth-status" style="font-size:11px;color:var(--text-muted)">Belum terhubung</span>
+      </div>
+      <p class="form-hint">Buat OAuth2 Client ID di <a onclick="window.api.openExternal('https://console.cloud.google.com')" style="color:var(--accent-blue);cursor:pointer">Google Cloud Console</a> dengan redirect URI: http://localhost:42813/oauth2callback</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:13px;margin-bottom:12px">Broadcast Manager</h3>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button class="btn btn-secondary btn-sm" onclick="refreshBroadcasts()">🔄 Refresh</button>
+        <button class="btn btn-primary btn-sm" onclick="createBroadcastUI()">+ Buat Broadcast Baru</button>
+      </div>
+      <div id="broadcasts-list"><p style="font-size:12px;color:var(--text-muted)">Klik Refresh untuk melihat broadcast.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:13px;margin-bottom:8px">💬 Live Chat Overlay (F24)</h3>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Tampilkan chat YouTube di dalam stream via FFmpeg drawtext.</p>
+      <label class="checkbox-label" style="margin-bottom:8px">
+        <input type="checkbox" id="chat-overlay-enabled" onchange="toggleChatOverlayUI()"/>
+        &nbsp; Aktifkan Chat Overlay
+      </label>
+      <div id="chat-overlay-opts" style="display:none">
+        <div class="form-row" style="gap:8px;margin-bottom:8px">
+          <div style="flex:1">
+            <label class="form-label" style="font-size:10px">Maks Pesan</label>
+            <input type="number" class="form-input" id="chat-max-messages" value="5" min="1" max="20"/>
+          </div>
+          <div style="flex:1">
+            <label class="form-label" style="font-size:10px">Posisi</label>
+            <select class="form-select" id="chat-position">
+              <option value="right">Kanan</option>
+              <option value="left">Kiri</option>
+            </select>
+          </div>
+          <div style="flex:1">
+            <label class="form-label" style="font-size:10px">Font Size</label>
+            <input type="number" class="form-input" id="chat-fontsize" value="16" min="10" max="32"/>
+          </div>
+        </div>
+        <div class="form-row" style="gap:8px;align-items:center">
+          <button class="btn btn-primary btn-sm" onclick="startChatOverlayUI()">▶ Mulai Chat Overlay</button>
+          <button class="btn btn-danger btn-sm" onclick="stopChatOverlayUI()">⏹ Stop</button>
+          <span id="chat-overlay-status" style="font-size:11px;color:var(--text-muted)">Tidak aktif</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-hotkeys">
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:12px">⌨ Global Hotkeys</h3>
+      <p class="form-hint" style="margin-bottom:12px">Hotkey bekerja bahkan saat window di-minimize. Klik Edit untuk mengubah kombinasi.</p>
+      <table class="streams-table" id="hotkeys-table">
+        <thead><tr><th>Aksi</th><th>Kombinasi Saat Ini</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Start Stream</td><td id="hk-start-stream">Ctrl+Shift+S</td><td><button class="btn btn-secondary btn-sm" onclick="editHotkey('start-stream')">Edit</button></td></tr>
+          <tr><td>Stop All</td><td id="hk-stop-all">Ctrl+Shift+X</td><td><button class="btn btn-secondary btn-sm" onclick="editHotkey('stop-all')">Edit</button></td></tr>
+          <tr><td>Toggle Window</td><td id="hk-toggle-window">Ctrl+Shift+Y</td><td><button class="btn btn-secondary btn-sm" onclick="editHotkey('toggle-window')">Edit</button></td></tr>
+          <tr><td>Save Clip (F26)</td><td id="hk-save-clip">Ctrl+Shift+C</td><td><button class="btn btn-secondary btn-sm" onclick="editHotkey('save-clip')">Edit</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-chatbot">
+    <div class="card" style="margin-bottom:16px">
+      <h3 class="settings-section-title">🤖 Chat Bot — Auto-reply YouTube Live Chat</h3>
+      <p class="form-hint" style="margin-bottom:12px">Bot akan otomatis membalas pesan chat yang cocok dengan keyword yang ditentukan. Butuh koneksi YouTube API.</p>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:8px 12px;background:var(--bg-input);border-radius:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="chatbot-status-badge" class="badge badge-stopped">⚪ Tidak Aktif</span>
+          <span id="chatbot-rules-count" style="font-size:11px;color:var(--text-muted)">0 rules</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-sm" onclick="startChatBotUI()" id="chatbot-start-btn">▶ Mulai Bot</button>
+          <button class="btn btn-danger btn-sm"  onclick="stopChatBotUI()"  id="chatbot-stop-btn" style="display:none">⏹ Stop Bot</button>
+        </div>
+      </div>
+
+      <div class="form-row" style="gap:8px;margin-bottom:12px">
+        <div style="flex:1">
+          <label class="form-label">Live Chat ID</label>
+          <input class="form-input" id="chatbot-livechat-id" type="text" placeholder="Dari URL broadcast YouTube..."/>
+          <p class="form-hint">Dari panel YouTube API → Broadcast → copy liveChatId</p>
+        </div>
+        <div style="flex:1">
+          <label class="form-label">Poll Interval (detik)</label>
+          <input type="number" class="form-input" id="chatbot-interval" value="5" min="3" max="30"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="font-size:13px">📋 Aturan Auto-reply</h3>
+        <button class="btn btn-primary btn-sm" onclick="addChatBotRule()">+ Tambah Rule</button>
+      </div>
+      <div id="chatbot-rules-list">
+        <p style="font-size:12px;color:var(--text-muted)">Belum ada rule. Klik "+ Tambah Rule" untuk membuat auto-reply pertama.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="font-size:13px;margin-bottom:8px">📜 Log Balasan Bot</h3>
+      <div id="chatbot-reply-log" style="max-height:180px;overflow-y:auto;font-family:monospace;font-size:11px;background:var(--bg-input);padding:8px;border-radius:4px;color:var(--text-secondary)">
+        <span style="color:var(--text-muted)">Log akan muncul di sini saat bot aktif...</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MULTI-STREAM DASHBOARD ═══ -->
+<section class="page" id="page-multidash">
+  <div class="page-header">
+    <div><h1 class="page-title">Multi Dashboard</h1><p class="page-sub">Monitor semua stream aktif sekaligus</p></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary" onclick="refreshMultiDash()">🔄 Refresh</button>
+      <button class="btn btn-danger" onclick="stopAllFromDash()">⏹ Stop All</button>
+    </div>
+  </div>
+
+  <div class="stats-row" style="margin-bottom:16px">
+    <div class="stat-card"><div class="stat-label">Active Streams</div><div class="stat-value" id="md-active-count">0</div></div>
+    <div class="stat-card"><div class="stat-label">Total Bitrate</div><div class="stat-value" id="md-total-bitrate">0 kbps</div></div>
+    <div class="stat-card"><div class="stat-label">Avg FPS</div><div class="stat-value" id="md-avg-fps">0</div></div>
+    <div class="stat-card"><div class="stat-label">Longest Uptime</div><div class="stat-value" id="md-longest-uptime">--</div></div>
+  </div>
+
+  <div id="multidash-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px">
+    <div class="card" style="grid-column:1/-1">
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="9" height="9" rx="1"/><rect x="13" y="3" width="9" height="9" rx="1"/><rect x="2" y="13" width="9" height="9" rx="1"/><rect x="13" y="13" width="9" height="9" rx="1"/></svg>
+        <p>Tidak ada stream aktif. Mulai stream dari Dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TOOLS ═══ -->
+<section class="page" id="page-tools">
+  <div class="page-header">
+    <div><h1 class="page-title">Tools</h1><p class="page-sub">Fitur tambahan — alert, poll, remote, plugin, backup kamera</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:4px">🔔 Alert Overlay (F46)</h3>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Tampilkan alert SuperChat / Member baru di stream.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span id="alert-status-badge" class="badge badge-stopped">⚪ Nonaktif</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-sm" id="alert-start-btn" onclick="startAlertOverlayUI()">▶ Aktifkan</button>
+          <button class="btn btn-danger btn-sm"  id="alert-stop-btn"  onclick="stopAlertOverlayUI()" style="display:none">⏹ Stop</button>
+        </div>
+      </div>
+      <div class="form-row" style="gap:8px;margin-bottom:8px">
+        <div style="flex:1">
+          <label class="form-label" style="font-size:10px">Tampil selama (detik)</label>
+          <input type="number" class="form-input" id="alert-display-secs" value="5" min="2" max="30"/>
+        </div>
+        <div style="flex:1">
+          <label class="form-label" style="font-size:10px">Font Size</label>
+          <input type="number" class="form-input" id="alert-fontsize" value="24" min="14" max="48"/>
+        </div>
+      </div>
+      <div class="form-row" style="gap:6px;margin-top:8px">
+        <input class="form-input flex1" id="alert-test-text" type="text" placeholder="Test alert text..."/>
+        <button class="btn btn-secondary btn-sm" onclick="triggerTestAlert()">🧪 Test</button>
+      </div>
+      <div id="alert-log" style="margin-top:8px;max-height:100px;overflow-y:auto;font-size:10px;font-family:monospace;background:var(--bg-input);padding:6px;border-radius:4px;color:var(--text-muted)">
+        Log alert muncul di sini...
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:4px">📊 Poll Overlay (F45)</h3>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Viewer vote via chat: <code style="background:var(--bg-input);padding:1px 5px;border-radius:3px">!vote 1</code></p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span id="poll-status-badge" class="badge badge-stopped">⚪ Belum Ada Poll</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-sm" onclick="openCreatePollModal()">+ Buat Poll</button>
+          <button class="btn btn-danger btn-sm"  onclick="endPollUI()" id="poll-end-btn" style="display:none">⏹ End</button>
+        </div>
+      </div>
+      <div id="poll-results-display" style="min-height:80px">
+        <p style="font-size:11px;color:var(--text-muted)">Buat poll untuk mulai menerima vote dari penonton.</p>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="btn btn-secondary btn-sm flex1" onclick="refreshPollResults()">🔄 Refresh Hasil</button>
+        <button class="btn btn-secondary btn-sm flex1" onclick="resetPollUI()">🗑 Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:4px">📱 Remote Control (F50)</h3>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Kontrol stream dari HP/browser via WebSocket.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span id="remote-status-badge" class="badge badge-stopped">⚪ Nonaktif</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-sm" id="remote-start-btn" onclick="startRemoteUI()">▶ Aktifkan</button>
+          <button class="btn btn-danger btn-sm"  id="remote-stop-btn"  onclick="stopRemoteUI()" style="display:none">⏹ Stop</button>
+        </div>
+      </div>
+      <div class="form-row" style="gap:8px;margin-bottom:8px">
+        <div style="flex:1">
+          <label class="form-label" style="font-size:10px">Port</label>
+          <input type="number" class="form-input" id="remote-port-input" value="7433" min="1024" max="65535"/>
+        </div>
+        <div style="flex:1">
+          <label class="form-label" style="font-size:10px">Clients Terhubung</label>
+          <div class="form-input" style="background:var(--bg-input);display:flex;align-items:center;gap:4px;font-size:12px">
+            <span id="remote-clients">0</span> clients
+          </div>
+        </div>
+      </div>
+      <div id="remote-url-row" style="display:none">
+        <label class="form-label" style="font-size:10px">URL (buka di browser HP):</label>
+        <div class="form-row" style="gap:6px;margin-top:4px">
+          <input class="form-input flex1" id="remote-url-display" type="text" readonly style="font-family:monospace;font-size:11px"/>
+          <button class="btn btn-secondary btn-sm" onclick="copyRemoteUrl()">📋</button>
+          <button class="btn btn-secondary btn-sm" onclick="openRemoteUrl()">🌐</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:4px">🧩 Plugin Manager (F51)</h3>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Extend Tubelive dengan plugin custom.</p>
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <button class="btn btn-secondary btn-sm" onclick="refreshPluginsUI()">🔄 Reload</button>
+        <button class="btn btn-secondary btn-sm" onclick="openPluginsFolderUI()">📂 Buka Folder</button>
+      </div>
+      <div id="plugins-list-container" style="max-height:200px;overflow-y:auto">
+        <p style="font-size:11px;color:var(--text-muted)">Klik Reload untuk memuat plugin...</p>
+      </div>
+      <div class="form-hint" style="margin-top:8px">
+        Letakkan plugin di folder <code style="background:var(--bg-input);padding:1px 5px;border-radius:3px">plugins/</code> di userData.
+        Setiap plugin berupa folder dengan <code style="background:var(--bg-input);padding:1px 4px;border-radius:3px">manifest.json</code> + <code style="background:var(--bg-input);padding:1px 4px;border-radius:3px">index.js</code>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:4px">☁ Cloud Backup (F52)</h3>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Backup/restore settings & templates ke Google Drive.</p>
+      <div class="form-group">
+        <label class="form-label">Google OAuth Token</label>
+        <input class="form-input" id="cloud-token-input" type="password" placeholder="Bearer access_token dari Google OAuth..."/>
+        <p class="form-hint">Token dengan scope drive.appdata. Gunakan token dari tab YouTube API.</p>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button class="btn btn-primary btn-sm flex1" onclick="cloudBackupUI()">☁ Backup Sekarang</button>
+        <button class="btn btn-secondary btn-sm flex1" onclick="cloudRestoreUI()">📥 Restore</button>
+      </div>
+      <div id="cloud-backup-status" style="font-size:11px;color:var(--text-muted);min-height:16px"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:14px;margin-bottom:4px">📷 Multi Camera (F54)</h3>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">Switch kamera secara live saat streaming.</p>
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <button class="btn btn-secondary btn-sm" onclick="listCamerasUI()">🔄 Scan Kamera</button>
+        <span id="multicam-active-display" style="font-size:11px;color:var(--text-muted);line-height:28px">Aktif: —</span>
+      </div>
+      <div id="cameras-list" style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto">
+        <p style="font-size:11px;color:var(--text-muted)">Klik Scan untuk melihat kamera yang tersedia.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- ═══ MODAL: Post-stream Report ═══ -->
+<div class="modal-overlay" id="modal-post-report" onclick="closeModal('modal-post-report')">
+  <div class="modal" style="max-width:520px" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>📊 Laporan Akhir Stream</h2>
+      <button class="modal-close" onclick="closeModal('modal-post-report')">✕</button>
+    </div>
+    <div class="modal-body" id="post-report-body">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-post-report')">Tutup</button>
+      <button class="btn btn-primary" onclick="exportPostReport()">📥 Export JSON</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Chat Bot Rule Editor ═══ -->
+<div class="modal-overlay" id="modal-chatbot-rule" onclick="closeModal('modal-chatbot-rule')">
+  <div class="modal modal-sm" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 id="chatbot-rule-modal-title">Tambah Rule</h2>
+      <button class="modal-close" onclick="closeModal('modal-chatbot-rule')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="chatbot-rule-idx" value="-1"/>
+      <div class="form-group">
+        <label class="form-label">Keyword (trigger)</label>
+        <input class="form-input" id="rule-keyword" type="text" placeholder="!info, halo, subscribe"/>
+        <p class="form-hint">Bot akan membalas saat pesan chat mengandung keyword ini</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Balasan</label>
+        <textarea class="form-input form-textarea" id="rule-response" placeholder="Terima kasih sudah menonton! Jangan lupa subscribe 😊" style="min-height:80px"></textarea>
+      </div>
+      <div class="form-row" style="gap:8px">
+        <div style="flex:1">
+          <label class="form-label">Cooldown (detik)</label>
+          <input type="number" class="form-input" id="rule-cooldown" value="30" min="0" max="3600"/>
+        </div>
+        <div style="flex:1;display:flex;align-items:flex-end;padding-bottom:2px">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rule-case-sensitive"/>
+            &nbsp; Case Sensitive
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-chatbot-rule')">Batal</button>
+      <button class="btn btn-primary" onclick="saveChatBotRule()">Simpan Rule</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Create Poll ═══ -->
+<div class="modal-overlay" id="modal-create-poll" onclick="closeModal('modal-create-poll')">
+  <div class="modal" style="max-width:480px" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>📊 Buat Poll Baru</h2>
+      <button class="modal-close" onclick="closeModal('modal-create-poll')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Pertanyaan</label>
+        <input class="form-input" id="poll-question" type="text" placeholder="Pertanyaan untuk penonton..."/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Pilihan (minimal 2, maksimal 4)</label>
+        <input class="form-input" style="margin-bottom:6px" id="poll-opt-0" type="text" placeholder="Pilihan 1"/>
+        <input class="form-input" style="margin-bottom:6px" id="poll-opt-1" type="text" placeholder="Pilihan 2"/>
+        <input class="form-input" style="margin-bottom:6px" id="poll-opt-2" type="text" placeholder="Pilihan 3 (opsional)"/>
+        <input class="form-input" style="margin-bottom:6px" id="poll-opt-3" type="text" placeholder="Pilihan 4 (opsional)"/>
+        <p class="form-hint">Penonton vote dengan mengetik <code style="background:var(--bg-input);padding:1px 5px;border-radius:3px">!vote 1</code> dst di chat</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-create-poll')">Batal</button>
+      <button class="btn btn-primary" onclick="createPollUI()">🗳 Mulai Poll</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: ABR Adjust Notification ═══ -->
+<div class="modal-overlay" id="modal-abr-notify" onclick="closeModal('modal-abr-notify')">
+  <div class="modal modal-sm" style="max-width:360px" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>📶 Adaptive Bitrate</h2>
+      <button class="modal-close" onclick="closeModal('modal-abr-notify')">✕</button>
+    </div>
+    <div class="modal-body" id="abr-notify-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('modal-abr-notify')">OK</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Health Settings Modal -->
+<div class="modal-overlay" id="modal-health-settings" onclick="closeModal('modal-health-settings')">
+  <div class="modal" style="max-width:600px" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Health Alert Thresholds</h2>
+      <button class="modal-close" onclick="closeModal('modal-health-settings')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="form-hint" style="margin-bottom:16px">Configure alert thresholds for stream health monitoring</p>
+      
+      <div class="form-group">
+        <label class="form-label">Dropped Frames Threshold (%)</label>
+        <input type="number" class="form-input" id="threshold-dropped-frames" value="5" min="1" max="50" step="0.5"/>
+        <p class="form-hint">Alert when dropped frames exceed this percentage</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Bitrate Stability (%)</label>
+        <input type="number" class="form-input" id="threshold-bitrate-stability" value="80" min="50" max="100" step="5"/>
+        <p class="form-hint">Alert when bitrate falls below this % of target</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Network Latency (ms)</label>
+        <input type="number" class="form-input" id="threshold-latency" value="100" min="50" max="500" step="10"/>
+        <p class="form-hint">Alert when latency exceeds this value</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">CPU Usage (%)</label>
+        <input type="number" class="form-input" id="threshold-cpu" value="80" min="50" max="100" step="5"/>
+        <p class="form-hint">Alert when CPU usage exceeds this percentage</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">GPU Usage (%)</label>
+        <input type="number" class="form-input" id="threshold-gpu" value="80" min="50" max="100" step="5"/>
+        <p class="form-hint">Alert when GPU usage exceeds this percentage</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Packet Loss (%)</label>
+        <input type="number" class="form-input" id="threshold-packet-loss" value="2" min="0.5" max="10" step="0.5"/>
+        <p class="form-hint">Alert when packet loss exceeds this percentage</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-health-settings')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveHealthThresholds()">Save Thresholds</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Add Channel -->
+<div class="modal-overlay" id="modal-channel" onclick="closeModal('modal-channel')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>Tambah Channel</h2><button class="modal-close" onclick="closeModal('modal-channel')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nama Channel</label><input class="form-input" id="ch-name" type="text" placeholder="Contoh: Channel Utama"/></div>
+      <div class="form-group"><label class="form-label">RTMP URL</label><input class="form-input" id="ch-rtmp" type="text" value="rtmp://a.rtmp.youtube.com/live2" oninput="onRtmpUrlInput(this.value)"/><div id="platform-detect-badge" class="platform-badge" style="display:none;margin-top:6px"></div></div>
+      <div class="form-group">
+        <label class="form-label">Stream Key</label>
+        <div class="form-row">
+          <input class="form-input flex1" id="ch-key" type="password" placeholder="xxxx-xxxx-xxxx-xxxx"/>
+          <button class="btn-icon" onclick="toggleKeyVisibility()" title="Show/Hide"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-channel')">Batal</button><button class="btn btn-primary" onclick="addChannel()">Simpan</button></div>
+  </div>
+</div>
+
+<!-- Add Schedule -->
+<div class="modal-overlay" id="modal-schedule" onclick="closeModal('modal-schedule')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>Tambah Jadwal Stream</h2><button class="modal-close" onclick="closeModal('modal-schedule')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nama Jadwal</label><input class="form-input" id="sch-name" type="text" placeholder="Contoh: Stream Malam"/></div>
+      <div class="form-group"><label class="form-label">Tipe Jadwal</label>
+        <select class="form-select" id="sch-type" onchange="onSchedTypeChange()">
+          <option value="once">⏱ Sekali (tanggal & jam tertentu)</option>
+          <option value="daily">🔁 Harian (jam tertentu setiap hari)</option>
+          <option value="cron">⚙ Cron Expression</option>
+        </select>
+      </div>
+      <div id="sch-once-panel">
+        <div class="form-group"><label class="form-label">Waktu Mulai</label><input class="form-input" id="sch-time" type="datetime-local"/></div>
+      </div>
+      <div id="sch-daily-panel" style="display:none">
+        <div class="form-group"><label class="form-label">Jam (HH:MM)</label><input class="form-input" id="sch-daily-time" type="time" value="20:00"/></div>
+      </div>
+      <div id="sch-cron-panel" style="display:none">
+        <div class="form-group"><label class="form-label">Cron Expression</label><input class="form-input" id="sch-cron-expr" type="text" placeholder="0 20 * * *" style="font-family:monospace"/><p class="form-hint">Contoh: <code>0 20 * * *</code> = setiap hari jam 20:00</p></div>
+      </div>
+      <div class="form-group"><label class="form-label">Channel</label><select class="form-select" id="sch-channel-new"></select></div>
+      <div class="form-group">
+        <label class="form-label">File Video</label>
+        <div class="form-row"><input class="form-input flex1" id="sch-video-display" type="text" placeholder="Pilih video..." readonly/><button class="btn-icon" onclick="pickScheduleVideo()"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></button></div>
+      </div>
+      <div class="form-group"><label class="form-label">Auto-stop setelah (menit, opsional)</label><input class="form-input" id="sch-duration" type="number" placeholder="60 (opsional)" min="1"/></div>
+      <div class="form-group"><label class="form-label">Kualitas</label><select class="form-select" id="sch-quality"><option>4K</option><option selected>1080p</option><option>720p</option><option>480p</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-schedule')">Batal</button><button class="btn btn-primary" onclick="addSchedule()">Simpan Jadwal</button></div>
+  </div>
+</div>
+
+<!-- Create Playlist -->
+<div class="modal-overlay" id="modal-playlist" onclick="closeModal('modal-playlist')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>Buat Playlist</h2><button class="modal-close" onclick="closeModal('modal-playlist')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nama Playlist</label><input class="form-input" id="pl-name" type="text" placeholder="Nama playlist..."/></div>
+      <div class="form-group"><label class="form-label">Channel</label><select class="form-select" id="pl-channel"></select></div>
+      <div class="form-group">
+        <label class="form-label">File Video (urutan)</label>
+        <div id="pl-videos-list" style="margin-bottom:6px;max-height:150px;overflow-y:auto"></div>
+        <button class="btn btn-secondary btn-sm" onclick="addPlaylistVideo()">+ Tambah Video</button>
+      </div>
+      <div class="form-group"><label class="form-label">Kualitas</label><select class="form-select" id="pl-quality"><option>4K</option><option selected>1080p</option><option>720p</option><option>480p</option></select></div>
+      <div class="form-group"><label class="form-label">Aspect Ratio</label><select class="form-select" id="pl-aspect"><option value="9:16">Vertical 9:16</option><option value="16:9" selected>Landscape 16:9</option><option value="1:1">Square 1:1</option><option value="4:3">Standard 4:3</option></select></div>
+      <div class="form-group"><label class="checkbox-label"><input type="checkbox" id="pl-loop"/>&nbsp; Loop Playlist</label></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-playlist')">Batal</button><button class="btn btn-primary" onclick="createPlaylistUI()">Buat Playlist</button></div>
+  </div>
+</div>
+
+<!-- Save Template -->
+<div class="modal-overlay" id="modal-save-template" onclick="closeModal('modal-save-template')">
+  <div class="modal modal-sm" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>Simpan Template</h2><button class="modal-close" onclick="closeModal('modal-save-template')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nama Template</label><input class="form-input" id="tpl-name" type="text" placeholder="Nama template..."/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-save-template')">Batal</button><button class="btn btn-primary" onclick="doSaveTemplate()">Simpan</button></div>
+  </div>
+</div>
+
+<!-- Load Template (quick) -->
+<div class="modal-overlay" id="modal-load-template" onclick="closeModal('modal-load-template')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>Load Template</h2><button class="modal-close" onclick="closeModal('modal-load-template')">✕</button></div>
+    <div class="modal-body"><div id="load-template-list" style="max-height:280px;overflow-y:auto"></div></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-load-template')">Tutup</button></div>
+  </div>
+</div>
+
+<!-- Save Scene Modal (F21) -->
+<div class="modal-overlay" id="modal-save-scene" onclick="closeModal('modal-save-scene')">
+  <div class="modal modal-sm" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>💾 Simpan Scene</h2><button class="modal-close" onclick="closeModal('modal-save-scene')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nama Scene</label><input class="form-input" id="scene-name-input" type="text" placeholder="Contoh: Intro, Main Content, BRB..."/></div>
+      <p class="form-hint">Scene akan menyimpan: sumber video, kualitas, overlay, audio, BGM dari konfigurasi saat ini.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-save-scene')">Batal</button>
+      <button class="btn btn-primary" onclick="doSaveScene()">💾 Simpan Scene</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Close -->
+<div class="modal-overlay" id="modal-confirm-close">
+  <div class="modal modal-sm" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>⚠ Stream Masih Berjalan</h2></div>
+    <div class="modal-body"><p id="confirm-close-msg">Ada stream yang sedang aktif. Tutup dan hentikan semua?</p></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-confirm-close')">Batal</button><button class="btn btn-danger" onclick="window.api.forceClose()">Hentikan &amp; Tutup</button></div>
+  </div>
+</div>
+
+<!-- F37: Bitrate Alert Banner -->
+<div id="bitrate-alert-banner" class="bitrate-alert-banner" style="display:none">
+  <span class="alert-msg"></span>
+  <button onclick="el('bitrate-alert-banner').style.display='none'" style="background:none;border:none;color:inherit;cursor:pointer;font-size:16px">✕</button>
+</div>
+
+<!-- F38: Description Template Modal -->
+<div class="modal-overlay" id="modal-desc-template" onclick="closeModal('modal-desc-template')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header"><h2>📝 Template Deskripsi</h2><button class="modal-close" onclick="closeModal('modal-desc-template')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nama Template</label><input class="form-input" id="desc-tpl-edit-name" type="text" placeholder="Nama template..."/></div>
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <label class="form-label" style="margin:0">Body Template</label>
+          <button class="btn btn-secondary btn-sm" onclick="showDescTokenHelp()">? Variabel</button>
+        </div>
+        <textarea class="form-input form-textarea" id="desc-tpl-edit-body" placeholder="🔴 {title}&#10;📅 {date} pukul {time}&#10;📺 {channel}" style="min-height:120px;font-family:monospace;font-size:12px"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-desc-template')">Batal</button><button class="btn btn-primary" onclick="saveDescTemplate()">Simpan</button></div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- ONBOARDING MODALS -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+
+<!-- Onboarding Welcome Modal -->
+<div class="modal-overlay onboarding-overlay" id="onboarding-welcome-modal" style="display:none">
+  <div class="modal onboarding-modal">
+    <div class="modal-header">
+      <h2 data-i18n="onboarding.welcome.title">👋 Welcome to Tubelive!</h2>
+    </div>
+    <div class="modal-body">
+      <div class="onboarding-welcome-content">
+        <div class="onboarding-icon">🚀</div>
+        <p data-i18n="onboarding.welcome.message" style="text-align:center;font-size:16px;line-height:1.6;margin:20px 0">
+          Welcome to Tubelive v4.1! Let us guide you through the essential features to get you streaming in minutes.
+        </p>
+        <div class="onboarding-features">
+          <div class="feature-item">
+            <span class="feature-icon">🎥</span>
+            <span data-i18n="onboarding.welcome.feature1">Multi-platform streaming</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⚙️</span>
+            <span data-i18n="onboarding.welcome.feature2">Quality presets</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📊</span>
+            <span data-i18n="onboarding.welcome.feature3">Stream health monitoring</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🎨</span>
+            <span data-i18n="onboarding.welcome.feature4">Overlay editor</span>
+          </div>
+        </div>
+        <div class="onboarding-language-select" style="margin-top:20px">
+          <label class="form-label" data-i18n="onboarding.welcome.selectLanguage">Select Language:</label>
+          <select class="form-input" onchange="switchLanguage(this.value)">
+            <option value="id">🇮🇩 Bahasa Indonesia</option>
+            <option value="en">🇬🇧 English</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between">
+      <button class="btn btn-secondary" onclick="skipOnboarding()" data-i18n="onboarding.buttons.skip">Skip Tutorial</button>
+      <button class="btn btn-primary" onclick="startOnboardingTutorial()" data-i18n="onboarding.buttons.startTutorial">Start Tutorial</button>
+    </div>
+  </div>
+</div>
+
+<!-- Onboarding Tutorial Modal -->
+<div class="modal-overlay onboarding-overlay" id="onboarding-tutorial-modal" style="display:none">
+  <div class="modal onboarding-modal">
+    <div class="modal-header">
+      <h2 id="onboarding-step-title">Step Title</h2>
+      <button class="modal-close" onclick="closeOnboardingTutorial()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="onboarding-step-content">
+        <p id="onboarding-step-description" style="font-size:15px;line-height:1.6;margin-bottom:20px">
+          Step description goes here
+        </p>
+        <div class="onboarding-progress">
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="onboarding-progress-bar"></div>
+          </div>
+          <div class="progress-text" id="onboarding-progress-text">1 / 5</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between">
+      <div>
+        <button class="btn btn-secondary" id="onboarding-prev-btn" onclick="onboardingPrevious()" data-i18n="onboarding.buttons.previous">Previous</button>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-secondary" onclick="skipOnboarding()" data-i18n="onboarding.buttons.skip">Skip</button>
+        <button class="btn btn-primary" id="onboarding-next-btn" onclick="onboardingNext()" data-i18n="onboarding.buttons.next">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Start Guide Modal -->
+<div class="modal-overlay" id="modal-quick-start-guide" onclick="closeModal('modal-quick-start-guide')" style="display:none">
+  <div class="modal modal-lg" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 data-i18n="onboarding.guide.title">📖 Quick Start Guide</h2>
+      <button class="modal-close" onclick="closeModal('modal-quick-start-guide')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="quick-start-guide-content" class="quick-start-guide">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('modal-quick-start-guide')" data-i18n="common.close">Close</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<!-- Quality Preset Comparison Modal -->
+<div class="modal-overlay" id="quality-comparison-modal" onclick="closeQualityComparisonModal()" style="display:none">
+  <div class="modal modal-lg" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 data-i18n="quality.comparison.title">Quality Preset Comparison</h2>
+      <button class="modal-close" onclick="closeQualityComparisonModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="quality.comparison.preset">Preset</th>
+              <th data-i18n="quality.comparison.resolution">Resolution</th>
+              <th data-i18n="quality.comparison.fps">FPS</th>
+              <th data-i18n="quality.comparison.bitrate">Bitrate</th>
+              <th data-i18n="quality.comparison.upload">Min Upload</th>
+              <th data-i18n="quality.comparison.cpu">CPU</th>
+              <th data-i18n="quality.comparison.ram">RAM</th>
+              <th data-i18n="quality.comparison.gpu">GPU</th>
+              <th data-i18n="quality.comparison.action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="quality-comparison-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeQualityComparisonModal()" data-i18n="common.close">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Setup Wizard Modal -->
+<div class="modal-overlay" id="quick-setup-modal" onclick="closeQuickSetupWizard()" style="display:none">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 data-i18n="quality.wizard.title">Quick Setup Wizard</h2>
+      <button class="modal-close" onclick="closeQuickSetupWizard()">✕</button>
+    </div>
+    <div class="modal-body" id="quick-setup-content">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeQuickSetupWizard()" data-i18n="common.close">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- Recovery System UI (v4.1 Critical Feature 2) -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+
+<button class="emergency-stop-btn" onclick="emergencyStop()" style="display:none" id="emergency-stop-btn">
+  🛑 <span data-i18n="recovery.emergencyStop.button">EMERGENCY STOP</span>
+</button>
+
+<!-- Crash Recovery Dialog -->
+<div class="modal-overlay" id="crash-recovery-dialog" style="display:none">
+  <div class="modal modal-sm" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>⚠️ <span data-i18n="recovery.crash.title">App Crashed</span></h2>
+    </div>
+    <div class="modal-body">
+      <p data-i18n="recovery.crash.message">The app crashed during the last session. Would you like to restore your previous settings?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="dismissCrashRecovery()" data-i18n="recovery.crash.dismiss">No, Start Fresh</button>
+      <button class="btn btn-primary" onclick="recoverFromCrash()" data-i18n="recovery.crash.recover">Yes, Restore</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stream State Recovery Dialog -->
+<div class="modal-overlay" id="stream-state-recovery-dialog" style="display:none">
+  <div class="modal modal-sm" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2>🔄 <span data-i18n="recovery.streamState.title">Previous Stream Detected</span></h2>
+    </div>
+    <div class="modal-body">
+      <p data-i18n="recovery.streamState.message">A stream was active when the app closed. Would you like to restore it?</p>
+      <div class="recovery-stream-info">
+        <div><strong data-i18n="recovery.streamState.platform">Platform:</strong> <span id="recovery-stream-platform">-</span></div>
+        <div><strong data-i18n="recovery.streamState.duration">Duration:</strong> <span id="recovery-stream-duration">-</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="dismissStreamStateRecovery()" data-i18n="recovery.streamState.dismiss">No Thanks</button>
+      <button class="btn btn-primary" onclick="restoreStreamSession()" data-i18n="recovery.streamState.restore">Restore Stream</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reconnection Status Overlay -->
+<div class="reconnection-overlay" id="reconnection-overlay" style="display:none">
+  <div class="reconnection-status">
+    <div class="reconnection-spinner"></div>
+    <h3 data-i18n="recovery.reconnect.title">Reconnecting...</h3>
+    <p>
+      <span data-i18n="recovery.reconnect.attempt">Attempt</span>
+      <span id="reconnection-attempt">1</span>
+      <span data-i18n="recovery.reconnect.of">of</span>
+      <span id="reconnection-max-attempts">10</span>
+    </p>
+    <p class="reconnection-countdown">
+      <span data-i18n="recovery.reconnect.nextAttempt">Next attempt in</span>
+      <span id="reconnection-countdown">5s</span>
+    </p>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+<!-- Chart.js for Stream Health Dashboard — CDN with local offline fallback -->
+<script>
+(function(){
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js';
+  s.onerror = function() {
+    var fb = document.createElement('script');
+    fb.src = 'assets/vendor/chart.umd.min.js';
+    document.head.appendChild(fb);
+  };
+  document.head.appendChild(s);
+})();
+</script>
+
+
+<script src="renderer.js"></script>
+</body>
+</html>

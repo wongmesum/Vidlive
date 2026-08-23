@@ -1,0 +1,862 @@
+{
+  "app": {
+    "name": "Tubelive",
+    "version": "v4.1",
+    "tagline": "YouTube Live Stream Manager with 39 power features",
+    "by": "by @limin"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "streams": "Streams",
+    "playlist": "Playlist",
+    "analytics": "Analytics",
+    "scheduler": "Scheduler",
+    "templates": "Templates",
+    "scenes": "Scenes",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Create instant live stream",
+    "addChannel": "ADD CHANNEL",
+    "removeChannel": "REMOVE CHANNEL",
+    "noChannel": "No Channel Yet",
+    "stats": {
+      "activeStreams": "Active Streams",
+      "cpuUsage": "CPU Usage",
+      "memory": "Memory",
+      "schedules": "Schedules"
+    },
+    "liveMonitor": {
+      "title": "Live Monitor",
+      "idle": "Idle",
+      "noActiveStream": "No active stream",
+      "viewers": "viewers"
+    },
+    "createStream": {
+      "title": "Create Stream",
+      "titlePlaceholder": "Stream Title",
+      "descPlaceholder": "Stream Description",
+      "videoSource": "Video Source",
+      "sourceFile": "File",
+      "sourceDesktop": "Desktop",
+      "sourceWindow": "Window",
+      "pickVideo": "Select video file...",
+      "pickVideo2": "Second video file (optional)...",
+      "recordingDesktop": "Recording entire desktop screen",
+      "selectWindow": "Select window...",
+      "refreshWindows": "Click 🔄 to load list of open windows",
+      "overlaySettings": "Overlay Settings",
+      "crawlText": "Running text / crawl...",
+      "pickWatermark": "Select logo/watermark PNG...",
+      "watermarkPosition": {
+        "bottomRight": "Bottom Right",
+        "bottomLeft": "Bottom Left",
+        "topRight": "Top Right",
+        "topLeft": "Top Left",
+        "center": "Center"
+      },
+      "opacity": "Opacity",
+      "subtitleBurnin": "Subtitle Burn-in",
+      "pickSubtitle": "Select .srt / .ass file...",
+      "removeSubtitle": "Remove subtitle",
+      "fontSize": "Font Size",
+      "color": "Color",
+      "chromaKey": "Chroma Key (Green Screen)",
+      "chromaColor": "Color:",
+      "chromaColorHint": "(click to select key color)",
+      "similarity": "Similarity",
+      "blend": "Blend",
+      "dataTicker": "Data Ticker (Live Data)",
+      "tickerUrl": "URL endpoint (e.g.: https://api.example.com/price)",
+      "tickerJsonKey": "JSON Key (dot path)",
+      "tickerRefresh": "Refresh (seconds)",
+      "tickerPrefix": "Prefix",
+      "tickerSuffix": "Suffix",
+      "tickerPosition": {
+        "bottom": "Bottom",
+        "top": "Top"
+      },
+      "tickerStart": "Start Ticker",
+      "tickerActive": "Ticker active",
+      "audioSource": "Audio Source",
+      "audioFile": "Audio File (from video)",
+      "audioMic": "Microphone",
+      "audioMix": "Mix (File + Mic)",
+      "selectMic": "Select microphone...",
+      "refreshDevices": "Refresh Devices",
+      "bgm": "BGM (Background Music)",
+      "pickBgm": "Select BGM file (mp3/aac/ogg)...",
+      "bgmVolume": "BGM Volume",
+      "videoVolume": "Video Volume",
+      "loopBgm": "Loop BGM",
+      "aspectRatio": {
+        "vertical": "Vertical 9:16",
+        "landscape": "Landscape 16:9",
+        "square": "Square 1:1",
+        "standard": "Standard 4:3"
+      },
+      "quality": {
+        "4k": "4K",
+        "1080p": "1080p",
+        "720p": "720p",
+        "480p": "480p"
+      },
+      "bandwidthTest": "Test",
+      "bandwidthTestHint": "Test encode speed for this quality",
+      "duration": "Duration in minutes (0 = unlimited)",
+      "loopVideo": "Loop Video",
+      "recordLocal": "Local Recording",
+      "recordEnabled": "Record to local file while streaming",
+      "recordFolder": "Recording folder...",
+      "recordFormat": "Format",
+      "recordHint": "File will be saved automatically with stream name + timestamp",
+      "descTemplate": "-- Description template --",
+      "newTemplate": "Create new template",
+      "introOutro": "Intro / Outro Video",
+      "introVideo": "Intro video (optional)...",
+      "outroVideo": "Outro video (optional)...",
+      "introOutroHint": "Intro plays before main stream. Outro plays after stream ends.",
+      "overlayPreview": "Preview Overlay",
+      "overlayPreviewPlaceholder": "Click Refresh to generate overlay preview",
+      "refreshPreview": "Refresh Preview",
+      "overlayPreviewHint": "Preview uses frame from selected video with current overlay",
+      "saveTemplate": "Save Template",
+      "loadTemplate": "Load Template",
+      "preview": "Preview",
+      "stopPreview": "Stop Preview",
+      "saveClip": "Save Clip",
+      "startLive": "START LIVE",
+      "stopAll": "STOP ALL"
+    }
+  },
+  "streams": {
+    "title": "Streams",
+    "subtitle": "Manage active streams",
+    "createNew": "Create New Stream",
+    "activeStreams": "Active Streams",
+    "noActiveStreams": "No active streams",
+    "simulcast": {
+      "title": "Simulcast — Stream to Multiple Platforms",
+      "subtitle": "Select channels. F30: each channel can have different quality.",
+      "start": "START SIMULCAST",
+      "stop": "STOP SIMULCAST"
+    },
+    "relay": {
+      "title": "RTMP Relay — Receive from OBS",
+      "subtitle": "Receive stream from OBS/other software, forward to YouTube/other platforms.",
+      "port": "Port",
+      "streamKey": "Stream Key",
+      "targetRelay": "Relay Target (use channels selected in Simulcast)",
+      "start": "Start Relay",
+      "stop": "Stop Relay",
+      "inactive": "Inactive",
+      "ingestUrl": "Ingest URL (enter in OBS):",
+      "copy": "Copy"
+    }
+  },
+  "scenes": {
+    "title": "Scenes",
+    "subtitle": "Scene configuration — switch streams quickly",
+    "saveScene": "Save This Scene",
+    "noScenes": "No scenes yet. Save dashboard configuration as first scene."
+  },
+  "playlist": {
+    "title": "Playlist",
+    "subtitle": "Video queue played automatically",
+    "create": "Create Playlist",
+    "noPlaylists": "No playlists yet",
+    "name": "Playlist Name",
+    "channel": "Channel",
+    "videos": "Video Files (order)",
+    "addVideo": "Add Video",
+    "quality": "Quality",
+    "aspectRatio": "Aspect Ratio",
+    "loop": "Loop Playlist"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Statistics & stream history",
+    "exportCsv": "Export CSV",
+    "stats": {
+      "totalStreams": "Total Streams",
+      "totalDuration": "Total Duration",
+      "avgBitrate": "Avg Bitrate",
+      "cpuPeak": "CPU Peak",
+      "successRate": "Success Rate",
+      "avgDuration": "Avg Duration"
+    },
+    "charts": {
+      "show": "Show:",
+      "streamsPerDay": "Streams/Day",
+      "avgDuration": "Avg Duration",
+      "activeHours": "Active Hours",
+      "topChannels": "Top Channels",
+      "qualityDistribution": "Quality Distribution",
+      "cpuRam": "CPU & RAM Usage",
+      "bitrateRealtime": "Bitrate Realtime"
+    },
+    "history": {
+      "title": "Stream History",
+      "noHistory": "No stream history yet",
+      "clearAll": "Clear All History"
+    }
+  },
+  "scheduler": {
+    "title": "Scheduler",
+    "subtitle": "Schedule automatic streams",
+    "addSchedule": "Add Schedule",
+    "noSchedules": "No stream schedules yet",
+    "name": "Schedule Name",
+    "type": "Schedule Type",
+    "types": {
+      "once": "Once (specific date & time)",
+      "daily": "Daily (specific time every day)",
+      "cron": "Cron Expression"
+    },
+    "startTime": "Start Time",
+    "time": "Time (HH:MM)",
+    "cronExpression": "Cron Expression",
+    "cronHint": "Example: <code>0 20 * * *</code> = every day at 20:00",
+    "channel": "Channel",
+    "videoFile": "Video File",
+    "pickVideo": "Select video...",
+    "autoStop": "Auto-stop after (minutes, optional)",
+    "quality": "Quality",
+    "save": "Save Schedule"
+  },
+  "templates": {
+    "title": "Templates",
+    "subtitle": "Save & load stream configurations",
+    "saveNew": "Save New Template",
+    "import": "Import Template from JSON",
+    "importPlaceholder": "Paste JSON template here...",
+    "importButton": "Import Template",
+    "descTemplates": {
+      "title": "Description Templates (F38)",
+      "create": "Create Template",
+      "name": "Template Name",
+      "body": "Body Template",
+      "variables": "Variables",
+      "save": "Save"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Application configuration",
+    "tabs": {
+      "general": "General",
+      "notifications": "Notifications",
+      "webhooks": "Webhooks",
+      "ytapi": "YouTube API",
+      "hotkeys": "Hotkeys"
+    },
+    "general": {
+      "ffmpeg": {
+        "title": "FFmpeg",
+        "path": "FFmpeg Path",
+        "placeholder": "ffmpeg",
+        "browse": "Browse",
+        "hint": "Leave empty if already in PATH. Download: ffmpeg.org"
+      },
+      "defaultStream": {
+        "title": "Default Stream",
+        "rtmpUrl": "Default RTMP URL",
+        "quality": "Default Quality",
+        "aspectRatio": "Default Aspect Ratio"
+      },
+      "theme": {
+        "title": "Theme",
+        "dark": "Dark Mode",
+        "light": "Light Mode"
+      },
+      "language": {
+        "title": "Language / Bahasa",
+        "select": "Select Language",
+        "indonesian": "Bahasa Indonesia",
+        "english": "English"
+      },
+      "about": {
+        "title": "About",
+        "description": "YouTube Live Stream Manager with 39 power features"
+      },
+      "localApi": {
+        "title": "Local REST API (F34)",
+        "enable": "Enable Local REST API",
+        "port": "Port",
+        "status": {
+          "active": "Active",
+          "inactive": "Inactive"
+        },
+        "copy": "Copy",
+        "hint": "Control Tubelive from scripts/bots/other tools via HTTP. Only accessible from localhost."
+      },
+      "bitrateAlert": {
+        "title": "Bitrate Alert (F37)",
+        "subtitle": "Send automatic notification when bitrate/FPS drops drastically.",
+        "minBitrate": "Min Bitrate (kbps)",
+        "minFps": "Min FPS",
+        "save": "Save Alert Config"
+      },
+      "save": "Save Settings",
+      "reset": "Reset Default"
+    },
+    "notifications": {
+      "telegram": {
+        "title": "Telegram Bot",
+        "enable": "Enable Telegram notifications",
+        "botToken": "Bot Token",
+        "chatId": "Chat ID",
+        "test": "Test Send Message"
+      },
+      "discord": {
+        "title": "Discord Webhook",
+        "enable": "Enable Discord notifications",
+        "webhookUrl": "Webhook URL",
+        "test": "Test Send Message"
+      },
+      "save": "Save Notifications"
+    },
+    "webhooks": {
+      "add": "Add Webhook Endpoint",
+      "url": "URL",
+      "events": "Events",
+      "secret": "Secret (HMAC, optional)",
+      "addButton": "Add Webhook",
+      "active": "Active Webhooks"
+    },
+    "ytapi": {
+      "auth": {
+        "title": "YouTube Authentication",
+        "clientId": "Client ID",
+        "clientSecret": "Client Secret",
+        "connect": "Connect YouTube Account",
+        "notConnected": "Not connected yet",
+        "hint": "Create OAuth2 Client ID in Google Cloud Console with redirect URI: http://localhost:42813/oauth2callback"
+      },
+      "broadcasts": {
+        "title": "Broadcast Manager",
+        "refresh": "Refresh",
+        "create": "Create New Broadcast",
+        "clickRefresh": "Click Refresh to view broadcasts."
+      },
+      "chatOverlay": {
+        "title": "Live Chat Overlay (F24)",
+        "subtitle": "Display YouTube chat in stream via FFmpeg drawtext.",
+        "enable": "Enable Chat Overlay",
+        "maxMessages": "Max Messages",
+        "position": {
+          "label": "Position",
+          "right": "Right",
+          "left": "Left"
+        },
+        "fontSize": "Font Size",
+        "start": "Start Chat Overlay",
+        "stop": "Stop",
+        "inactive": "Inactive"
+      }
+    },
+    "hotkeys": {
+      "title": "Global Hotkeys",
+      "subtitle": "Hotkeys work even when window is minimized. Click Edit to change combination.",
+      "actions": {
+        "startStream": "Start Stream",
+        "stopAll": "Stop All",
+        "toggleWindow": "Toggle Window",
+        "saveClip": "Save Clip (F26)"
+      },
+      "current": "Current Combination",
+      "edit": "Edit"
+    }
+  },
+  "modals": {
+    "addChannel": {
+      "title": "Add Channel",
+      "name": "Channel Name",
+      "namePlaceholder": "Example: Main Channel",
+      "rtmpUrl": "RTMP URL",
+      "streamKey": "Stream Key",
+      "streamKeyPlaceholder": "xxxx-xxxx-xxxx-xxxx",
+      "showHide": "Show/Hide",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "addSchedule": {
+      "title": "Add Stream Schedule",
+      "cancel": "Cancel",
+      "save": "Save Schedule"
+    },
+    "createPlaylist": {
+      "title": "Create Playlist",
+      "cancel": "Cancel",
+      "create": "Create Playlist"
+    },
+    "saveTemplate": {
+      "title": "Save Template",
+      "name": "Template Name",
+      "namePlaceholder": "Template name...",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "loadTemplate": {
+      "title": "Load Template",
+      "close": "Close"
+    },
+    "saveScene": {
+      "title": "Save Scene",
+      "name": "Scene Name",
+      "namePlaceholder": "Example: Intro, Main Content, BRB...",
+      "hint": "Scene will save: video source, quality, overlay, audio, BGM from current configuration.",
+      "cancel": "Cancel",
+      "save": "Save Scene"
+    },
+    "confirmClose": {
+      "title": "Stream Still Running",
+      "message": "There are active streams. Close and stop all?",
+      "cancel": "Cancel",
+      "confirm": "Stop & Close"
+    },
+    "descTemplate": {
+      "title": "Description Template",
+      "name": "Template Name",
+      "namePlaceholder": "Template name...",
+      "body": "Body Template",
+      "bodyPlaceholder": "🔴 {title}\n📅 {date} at {time}\n📺 {channel}",
+      "variables": "Variables",
+      "cancel": "Cancel",
+      "save": "Save"
+    }
+  },
+  "buttons": {
+    "start": "Start",
+    "stop": "Stop",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "refresh": "Refresh",
+    "browse": "Browse",
+    "copy": "Copy",
+    "test": "Test",
+    "export": "Export",
+    "import": "Import"
+  },
+  "messages": {
+    "success": {
+      "saved": "Successfully saved",
+      "deleted": "Successfully deleted",
+      "started": "Successfully started",
+      "stopped": "Successfully stopped",
+      "copied": "Successfully copied",
+      "exported": "Successfully exported",
+      "imported": "Successfully imported"
+    },
+    "error": {
+      "failed": "Failed",
+      "notFound": "Not found",
+      "invalid": "Invalid",
+      "required": "Required"
+    },
+    "confirm": {
+      "delete": "Are you sure you want to delete?",
+      "stop": "Are you sure you want to stop?",
+      "clear": "Are you sure you want to clear all?"
+    }
+  },
+  "update": {
+    "available": "Update available!",
+    "installNow": "Install Now"
+  },
+  "colors": {
+    "white": "White",
+    "yellow": "Yellow",
+    "cyan": "Cyan"
+  },
+  "formats": {
+    "mp4": "MP4",
+    "mkv": "MKV",
+    "ts": "TS"
+  },
+  "quality": {
+    "preset_label": "Quality Preset",
+    "select_preset": "Select Preset",
+    "apply": "Apply",
+    "cores": "cores",
+    "test_bandwidth": "Test Bandwidth",
+    "testing_bandwidth": "Testing...",
+    "preset_applied": "Preset '{preset}' applied successfully",
+    "preset_apply_failed": "Failed to apply preset",
+    "preset_not_found": "Preset not found",
+    "preset_exported": "Preset exported successfully",
+    "preset_imported": "Preset imported successfully",
+    "export_failed": "Failed to export preset",
+    "import_failed": "Failed to import preset",
+    "no_preset_selected": "No preset selected",
+    "comparison_failed": "Failed to load comparison",
+    "bandwidth_test_failed": "Bandwidth test failed",
+    "wizard_failed": "Failed to load wizard",
+    "recommended_preset": "Recommended preset: {preset}",
+    "recommended_for_bandwidth": "Recommended preset for {speed} Mbps: {preset}",
+    "preset": {
+      "low": {
+        "name": "Low (480p)",
+        "description": "Basic quality for slow internet connections",
+        "usecase": "Slow internet, mobile streaming"
+      },
+      "medium": {
+        "name": "Medium (720p)",
+        "description": "Standard quality for moderate internet",
+        "usecase": "Standard streaming, moderate internet"
+      },
+      "high": {
+        "name": "High (1080p)",
+        "description": "High quality for good internet connections",
+        "usecase": "High-quality streaming, good internet"
+      },
+      "ultra": {
+        "name": "Ultra (1080p60)",
+        "description": "Professional quality with 60 FPS",
+        "usecase": "Professional streaming, excellent internet"
+      },
+      "4k": {
+        "name": "4K (2160p)",
+        "description": "Premium 4K quality (requires GPU)",
+        "usecase": "Premium streaming, fiber internet"
+      },
+      "custom": {
+        "name": "Custom",
+        "description": "Custom configuration",
+        "usecase": "Manual configuration"
+      }
+    },
+    "bandwidth": {
+      "video": "Video Bitrate",
+      "audio": "Audio Bitrate",
+      "total": "Total Bitrate",
+      "recommended": "Recommended Upload Speed",
+      "download": "Download Speed",
+      "upload": "Upload Speed",
+      "latency": "Latency",
+      "jitter": "Jitter"
+    },
+    "comparison": {
+      "title": "Quality Preset Comparison",
+      "preset": "Preset",
+      "resolution": "Resolution",
+      "fps": "FPS",
+      "bitrate": "Bitrate",
+      "upload": "Min Upload",
+      "cpu": "CPU Cores",
+      "ram": "RAM",
+      "gpu": "GPU Required",
+      "action": "Action"
+    },
+    "wizard": {
+      "title": "Quick Setup Wizard",
+      "system_info": "System Information",
+      "cpu": "CPU",
+      "ram": "RAM",
+      "gpu": "GPU",
+      "no_gpu": "No dedicated GPU detected",
+      "recommendation": "Recommendation",
+      "recommended_preset": "Recommended Preset",
+      "alternatives": "Alternative Presets",
+      "apply_and_close": "Apply & Close"
+    },
+    "reason": {
+      "cpu_sufficient": "CPU meets requirements",
+      "cpu_insufficient": "CPU below recommended",
+      "ram_sufficient": "RAM meets requirements",
+      "ram_insufficient": "RAM below recommended",
+      "gpu_available": "GPU available for hardware encoding",
+      "gpu_required": "GPU required but not available",
+      "bandwidth_sufficient": "Bandwidth meets requirements",
+      "bandwidth_insufficient": "Bandwidth below recommended"
+    }
+  },
+  "health": {
+    "title": "Stream Health Dashboard",
+    "subtitle": "Real-time monitoring & diagnostics",
+    "exportReport": "Export Report",
+    "thresholds": "Thresholds",
+    "monitorStream": "Monitor Stream:",
+    "noActiveStreams": "No active streams",
+    "autoRefresh": "Auto-refresh",
+    "overallHealthScore": "Overall Health Score",
+    "rating": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor"
+    },
+    "breakdown": {
+      "bitrateStability": "Bitrate Stability",
+      "fpsStability": "FPS Stability",
+      "droppedFrames": "Dropped Frames",
+      "networkLatency": "Network Latency",
+      "systemResources": "System Resources"
+    },
+    "alerts": {
+      "title": "Active Alerts",
+      "noAlerts": "No alerts",
+      "droppedFrames": "High dropped frames: {percent}%",
+      "lowBitrate": "Bitrate below target: {bitrate} kbps",
+      "highLatency": "High network latency: {latency} ms",
+      "highCpu": "High CPU usage: {cpu}%",
+      "packetLoss": "High packet loss: {loss}%",
+      "encoderOverload": "Encoder overloaded: {load}%"
+    },
+    "suggestions": {
+      "reduceQuality": "Reduce encoding quality or bitrate",
+      "checkNetwork": "Check network connection or reduce target bitrate",
+      "useCloserServer": "Check network connection or use closer server",
+      "closeApps": "Close other applications or use hardware encoding",
+      "checkStability": "Check network stability",
+      "reduceImmediate": "Reduce resolution, FPS, or bitrate immediately"
+    },
+    "metrics": {
+      "stream": "Stream Metrics",
+      "network": "Network Metrics",
+      "system": "System Metrics",
+      "bitrate": "Bitrate",
+      "targetBitrate": "Target Bitrate",
+      "fps": "FPS",
+      "droppedFrames": "Dropped Frames",
+      "uptime": "Uptime",
+      "dataSent": "Data Sent",
+      "latency": "Latency",
+      "packetLoss": "Packet Loss",
+      "jitter": "Jitter",
+      "connectionStability": "Connection Stability",
+      "cpuUsage": "CPU Usage",
+      "ramUsage": "RAM Usage",
+      "encoderLoad": "Encoder Load"
+    },
+    "charts": {
+      "bitrateOverTime": "Bitrate Over Time",
+      "fpsOverTime": "FPS Over Time",
+      "networkLatency": "Network Latency",
+      "systemResources": "System Resources"
+    },
+    "noStream": {
+      "title": "No Active Streams",
+      "message": "Start a stream to monitor its health metrics"
+    },
+    "thresholdsModal": {
+      "title": "Health Alert Thresholds",
+      "description": "Configure alert thresholds for stream health monitoring",
+      "droppedFrames": "Dropped Frames Threshold (%)",
+      "droppedFramesHint": "Alert when dropped frames exceed this percentage",
+      "bitrateStability": "Bitrate Stability (%)",
+      "bitrateStabilityHint": "Alert when bitrate falls below this % of target",
+      "latency": "Network Latency (ms)",
+      "latencyHint": "Alert when latency exceeds this value",
+      "cpuUsage": "CPU Usage (%)",
+      "cpuUsageHint": "Alert when CPU usage exceeds this percentage",
+      "gpuUsage": "GPU Usage (%)",
+      "gpuUsageHint": "Alert when GPU usage exceeds this percentage",
+      "packetLoss": "Packet Loss (%)",
+      "packetLossHint": "Alert when packet loss exceeds this percentage",
+      "save": "Save Thresholds",
+      "cancel": "Cancel"
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome to Tubelive!",
+      "message": "Welcome to Tubelive v4.1! Let us guide you through the essential features to get you streaming in minutes.",
+      "feature1": "Multi-platform streaming",
+      "feature2": "Quality presets",
+      "feature3": "Stream health monitoring",
+      "feature4": "Overlay editor",
+      "selectLanguage": "Select Language:"
+    },
+    "steps": {
+      "welcome": {
+        "title": "Welcome!",
+        "description": "Let's start with a quick tour to help you understand Tubelive's main features."
+      },
+      "platform": {
+        "title": "Platform Connection",
+        "description": "Add your streaming channel (YouTube, Facebook, or Twitch). Click 'ADD CHANNEL' button to get started."
+      },
+      "quality": {
+        "title": "Select Quality Preset",
+        "description": "Choose a quality preset that matches your internet connection and hardware. We recommend presets based on your system."
+      },
+      "settings": {
+        "title": "Basic Settings",
+        "description": "Configure your camera, microphone, and output folder in the Settings page. Make sure FFmpeg is installed."
+      },
+      "test": {
+        "title": "Test Stream",
+        "description": "Ready to stream! Click 'START LIVE' button to begin your first stream. You can monitor stream health in real-time."
+      }
+    },
+    "buttons": {
+      "skip": "Skip Tutorial",
+      "startTutorial": "Start Tutorial",
+      "next": "Next",
+      "previous": "Previous",
+      "finish": "Finish"
+    },
+    "messages": {
+      "completed": "Tutorial completed! You're ready to stream.",
+      "skipped": "Tutorial skipped. You can access it again from the Help menu.",
+      "reset": "Onboarding status has been reset.",
+      "resetConfirm": "Are you sure you want to reset the onboarding tutorial?"
+    },
+    "guide": {
+      "title": "Quick Start Guide",
+      "gettingStarted": {
+        "title": "Getting Started",
+        "item1": "Install FFmpeg if not already installed",
+        "item2": "Add your streaming channel",
+        "item3": "Select appropriate quality preset",
+        "item4": "Configure basic settings"
+      },
+      "platformSetup": {
+        "title": "Platform Setup",
+        "item1": "Get Stream Key from your streaming platform",
+        "item2": "Enter RTMP URL and Stream Key",
+        "item3": "Save channel configuration"
+      },
+      "qualitySettings": {
+        "title": "Quality Settings",
+        "item1": "Use recommended preset for your system",
+        "item2": "Adjust bitrate based on upload speed",
+        "item3": "Test bandwidth before streaming"
+      },
+      "basicStreaming": {
+        "title": "Basic Streaming",
+        "item1": "Select video source (file, desktop, or window)",
+        "item2": "Add overlays if needed",
+        "item3": "Click START LIVE to begin",
+        "item4": "Monitor stream health on dashboard"
+      },
+      "advancedFeatures": {
+        "title": "Advanced Features",
+        "item1": "Use Simulcast to stream to multiple platforms",
+        "item2": "Schedule streams with Scheduler",
+        "item3": "Use Scene Switcher for smooth transitions",
+        "item4": "Enable Recording to save streams"
+      },
+      "troubleshooting": {
+        "title": "Troubleshooting",
+        "item1": "Check internet connection if stream drops",
+        "item2": "Reduce bitrate if buffering occurs",
+        "item3": "Check logs for detailed errors"
+      }
+    }
+  },
+  "common": {
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "cancel": "Cancel",
+    "ok": "OK"
+  },
+  "updater": {
+    "banner": {
+      "message": "New version {version} available!"
+    },
+    "checking": "Checking for updates...",
+    "downloading": "Downloading update...",
+    "downloadComplete": "Update downloaded successfully",
+    "ready": "Update {version} ready to install",
+    "installNow": "Install Now",
+    "later": "Later",
+    "available": "Update {version} is available",
+    "upToDate": "You're up to date!",
+    "download": "Download",
+    "changelog": {
+      "title": "What's New in"
+    },
+    "autoUpdate": {
+      "enabled": "Auto-update enabled",
+      "disabled": "Auto-update disabled"
+    },
+    "error": {
+      "check": "Failed to check for updates",
+      "download": "Failed to download update",
+      "install": "Failed to install update",
+      "changelog": "Failed to load changelog",
+      "settings": "Failed to save settings"
+    }
+  },
+  "notifications": {
+    "center": {
+      "title": "Notifications"
+    },
+    "filter": {
+      "all": "All",
+      "success": "Success",
+      "info": "Info",
+      "warning": "Warning",
+      "error": "Error"
+    },
+    "markAllRead": "Mark All Read",
+    "clearAll": "Clear All",
+    "empty": "No notifications",
+    "allRead": "All notifications marked as read",
+    "cleared": "All notifications cleared",
+    "confirmClearAll": "Are you sure you want to clear all notifications?",
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{minutes}m ago",
+      "hoursAgo": "{hours}h ago"
+    }
+  },
+  "recovery": {
+    "emergencyStop": {
+      "button": "EMERGENCY STOP",
+      "confirm": "Are you sure you want to emergency stop all streams? This will immediately stop all streaming and recording."
+    },
+    "crash": {
+      "title": "App Crashed",
+      "message": "The app crashed during the last session. Would you like to restore your previous settings?",
+      "recover": "Yes, Restore",
+      "dismiss": "No, Start Fresh"
+    },
+    "streamState": {
+      "title": "Previous Stream Detected",
+      "message": "A stream was active when the app closed. Would you like to restore it?",
+      "platform": "Platform",
+      "duration": "Duration",
+      "restore": "Restore Stream",
+      "dismiss": "No Thanks"
+    },
+    "reconnect": {
+      "title": "Reconnecting...",
+      "attempt": "Attempt",
+      "of": "of",
+      "nextAttempt": "Next attempt in"
+    },
+    "backup": {
+      "title": "Backup Manager",
+      "description": "Automatic backups are created every 5 minutes during active streams. You can also create manual backups.",
+      "create": "Create Backup",
+      "restore": "Restore",
+      "delete": "Delete",
+      "noBackups": "No backups yet",
+      "loading": "Loading backups...",
+      "labelPrompt": "Enter a label for this backup:",
+      "restoreConfirm": "Are you sure you want to restore this backup? Current settings will be overwritten.",
+      "deleteConfirm": "Are you sure you want to delete this backup?"
+    },
+    "messages": {
+      "reconnected": "✅ Stream reconnected (attempt {attempts})",
+      "reconnectFailed": "❌ Failed to reconnect after {attempts} attempts",
+      "emergencyStopped": "⚠️ Emergency stop executed - all streams stopped",
+      "backupCreated": "💾 Backup created successfully",
+      "backupFailed": "❌ Failed to create backup",
+      "restored": "✅ Settings restored successfully",
+      "restoreFailed": "❌ Failed to restore backup",
+      "backupDeleted": "🗑️ Backup deleted successfully",
+      "deleteFailed": "❌ Failed to delete backup",
+      "sessionRestored": "ℹ️ Stream session restored",
+      "error": "❌ An error occurred"
+    }
+  }
+}

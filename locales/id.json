@@ -1,0 +1,862 @@
+{
+  "app": {
+    "name": "Tubelive",
+    "version": "v4.1",
+    "tagline": "YouTube Live Stream Manager with 39 power features",
+    "by": "by @limin"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "streams": "Streams",
+    "playlist": "Playlist",
+    "analytics": "Analytics",
+    "scheduler": "Scheduler",
+    "templates": "Templates",
+    "scenes": "Scenes",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Create instant live stream",
+    "addChannel": "TAMBAH CHANNEL",
+    "removeChannel": "HAPUS CHANNEL",
+    "noChannel": "Belum Ada Channel",
+    "stats": {
+      "activeStreams": "Active Streams",
+      "cpuUsage": "CPU Usage",
+      "memory": "Memory",
+      "schedules": "Schedules"
+    },
+    "liveMonitor": {
+      "title": "Live Monitor",
+      "idle": "Idle",
+      "noActiveStream": "Belum ada stream aktif",
+      "viewers": "viewers"
+    },
+    "createStream": {
+      "title": "Create Stream",
+      "titlePlaceholder": "Judul Live",
+      "descPlaceholder": "Deskripsi Live",
+      "videoSource": "Sumber Video",
+      "sourceFile": "File",
+      "sourceDesktop": "Desktop",
+      "sourceWindow": "Window",
+      "pickVideo": "Pilih file video...",
+      "pickVideo2": "File video ke-2 (opsional)...",
+      "recordingDesktop": "Merekam seluruh layar desktop",
+      "selectWindow": "Pilih window...",
+      "refreshWindows": "Klik 🔄 untuk memuat daftar window yang terbuka",
+      "overlaySettings": "Overlay Settings",
+      "crawlText": "Running text / crawl...",
+      "pickWatermark": "Pilih logo/watermark PNG...",
+      "watermarkPosition": {
+        "bottomRight": "Kanan Bawah",
+        "bottomLeft": "Kiri Bawah",
+        "topRight": "Kanan Atas",
+        "topLeft": "Kiri Atas",
+        "center": "Tengah"
+      },
+      "opacity": "Opacity",
+      "subtitleBurnin": "Subtitle Burn-in",
+      "pickSubtitle": "Pilih file .srt / .ass...",
+      "removeSubtitle": "Hapus subtitle",
+      "fontSize": "Font Size",
+      "color": "Warna",
+      "chromaKey": "Chroma Key (Green Screen)",
+      "chromaColor": "Warna:",
+      "chromaColorHint": "(klik untuk pilih warna key)",
+      "similarity": "Similarity",
+      "blend": "Blend",
+      "dataTicker": "Data Ticker (Live Data)",
+      "tickerUrl": "URL endpoint (misal: https://api.example.com/price)",
+      "tickerJsonKey": "JSON Key (dot path)",
+      "tickerRefresh": "Refresh (detik)",
+      "tickerPrefix": "Prefix",
+      "tickerSuffix": "Suffix",
+      "tickerPosition": {
+        "bottom": "Bawah",
+        "top": "Atas"
+      },
+      "tickerStart": "Mulai Ticker",
+      "tickerActive": "Ticker aktif",
+      "audioSource": "Sumber Audio",
+      "audioFile": "File Audio (dari video)",
+      "audioMic": "Microphone",
+      "audioMix": "Mix (File + Mic)",
+      "selectMic": "Pilih microphone...",
+      "refreshDevices": "Refresh Devices",
+      "bgm": "BGM (Background Music)",
+      "pickBgm": "Pilih file BGM (mp3/aac/ogg)...",
+      "bgmVolume": "Volume BGM",
+      "videoVolume": "Volume Video",
+      "loopBgm": "Loop BGM",
+      "aspectRatio": {
+        "vertical": "Vertical 9:16",
+        "landscape": "Landscape 16:9",
+        "square": "Square 1:1",
+        "standard": "Standard 4:3"
+      },
+      "quality": {
+        "4k": "4K",
+        "1080p": "1080p",
+        "720p": "720p",
+        "480p": "480p"
+      },
+      "bandwidthTest": "Test",
+      "bandwidthTestHint": "Test encode speed untuk kualitas ini",
+      "duration": "Durasi menit (0 = tak terbatas)",
+      "loopVideo": "Loop Video",
+      "recordLocal": "Record Lokal",
+      "recordEnabled": "Rekam ke file lokal sekaligus streaming",
+      "recordFolder": "Folder rekaman...",
+      "recordFormat": "Format",
+      "recordHint": "File akan disimpan otomatis dengan nama stream + timestamp",
+      "descTemplate": "-- Template deskripsi --",
+      "newTemplate": "Buat template baru",
+      "introOutro": "Intro / Outro Video",
+      "introVideo": "Intro video (opsional)...",
+      "outroVideo": "Outro video (opsional)...",
+      "introOutroHint": "Intro dimainkan sebelum stream utama. Outro dimainkan setelah stream selesai.",
+      "overlayPreview": "Preview Overlay",
+      "overlayPreviewPlaceholder": "Klik Refresh untuk generate preview overlay",
+      "refreshPreview": "Refresh Preview",
+      "overlayPreviewHint": "Preview menggunakan frame dari video yang dipilih dengan overlay saat ini",
+      "saveTemplate": "Simpan Template",
+      "loadTemplate": "Load Template",
+      "preview": "Preview",
+      "stopPreview": "Stop Preview",
+      "saveClip": "Save Clip",
+      "startLive": "START LIVE",
+      "stopAll": "STOP ALL"
+    }
+  },
+  "streams": {
+    "title": "Streams",
+    "subtitle": "Kelola stream aktif",
+    "createNew": "Buat Stream Baru",
+    "activeStreams": "Stream Aktif",
+    "noActiveStreams": "Tidak ada stream aktif",
+    "simulcast": {
+      "title": "Simulcast — Stream ke Banyak Platform",
+      "subtitle": "Pilih channels. F30: tiap channel bisa punya quality berbeda.",
+      "start": "START SIMULCAST",
+      "stop": "STOP SIMULCAST"
+    },
+    "relay": {
+      "title": "RTMP Relay — Terima dari OBS",
+      "subtitle": "Terima stream dari OBS/software lain, teruskan ke YouTube/platform lain.",
+      "port": "Port",
+      "streamKey": "Stream Key",
+      "targetRelay": "Target Relay (gunakan channels yang dipilih di Simulcast)",
+      "start": "Mulai Relay",
+      "stop": "Stop Relay",
+      "inactive": "Tidak aktif",
+      "ingestUrl": "Ingest URL (masukkan ke OBS):",
+      "copy": "Copy"
+    }
+  },
+  "scenes": {
+    "title": "Scenes",
+    "subtitle": "Konfigurasi scene — switch stream dengan cepat",
+    "saveScene": "Simpan Scene Ini",
+    "noScenes": "Belum ada scene. Simpan konfigurasi dashboard sebagai scene pertama."
+  },
+  "playlist": {
+    "title": "Playlist",
+    "subtitle": "Video queue yang dimainkan otomatis",
+    "create": "Buat Playlist",
+    "noPlaylists": "Belum ada playlist",
+    "name": "Nama Playlist",
+    "channel": "Channel",
+    "videos": "File Video (urutan)",
+    "addVideo": "Tambah Video",
+    "quality": "Kualitas",
+    "aspectRatio": "Aspect Ratio",
+    "loop": "Loop Playlist"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Statistik & riwayat stream",
+    "exportCsv": "Export CSV",
+    "stats": {
+      "totalStreams": "Total Streams",
+      "totalDuration": "Total Durasi",
+      "avgBitrate": "Avg Bitrate",
+      "cpuPeak": "CPU Peak",
+      "successRate": "Success Rate",
+      "avgDuration": "Avg Durasi"
+    },
+    "charts": {
+      "show": "Tampilkan:",
+      "streamsPerDay": "Streams/Hari",
+      "avgDuration": "Avg Durasi",
+      "activeHours": "Jam Aktif",
+      "topChannels": "Top Channels",
+      "qualityDistribution": "Distribusi Kualitas",
+      "cpuRam": "CPU & RAM Usage",
+      "bitrateRealtime": "Bitrate Realtime"
+    },
+    "history": {
+      "title": "Riwayat Stream",
+      "noHistory": "Belum ada riwayat stream",
+      "clearAll": "Hapus Semua Riwayat"
+    }
+  },
+  "scheduler": {
+    "title": "Scheduler",
+    "subtitle": "Jadwalkan stream otomatis",
+    "addSchedule": "Tambah Jadwal",
+    "noSchedules": "Belum ada jadwal stream",
+    "name": "Nama Jadwal",
+    "type": "Tipe Jadwal",
+    "types": {
+      "once": "Sekali (tanggal & jam tertentu)",
+      "daily": "Harian (jam tertentu setiap hari)",
+      "cron": "Cron Expression"
+    },
+    "startTime": "Waktu Mulai",
+    "time": "Jam (HH:MM)",
+    "cronExpression": "Cron Expression",
+    "cronHint": "Contoh: <code>0 20 * * *</code> = setiap hari jam 20:00",
+    "channel": "Channel",
+    "videoFile": "File Video",
+    "pickVideo": "Pilih video...",
+    "autoStop": "Auto-stop setelah (menit, opsional)",
+    "quality": "Kualitas",
+    "save": "Simpan Jadwal"
+  },
+  "templates": {
+    "title": "Templates",
+    "subtitle": "Simpan & load konfigurasi stream",
+    "saveNew": "Simpan Template Baru",
+    "import": "Import Template dari JSON",
+    "importPlaceholder": "Paste JSON template di sini...",
+    "importButton": "Import Template",
+    "descTemplates": {
+      "title": "Template Deskripsi (F38)",
+      "create": "Buat Template",
+      "name": "Nama Template",
+      "body": "Body Template",
+      "variables": "Variabel",
+      "save": "Simpan"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Konfigurasi aplikasi",
+    "tabs": {
+      "general": "General",
+      "notifications": "Notifikasi",
+      "webhooks": "Webhooks",
+      "ytapi": "YouTube API",
+      "hotkeys": "Hotkeys"
+    },
+    "general": {
+      "ffmpeg": {
+        "title": "FFmpeg",
+        "path": "Path FFmpeg",
+        "placeholder": "ffmpeg",
+        "browse": "Browse",
+        "hint": "Kosongkan jika sudah ada di PATH. Download: ffmpeg.org"
+      },
+      "defaultStream": {
+        "title": "Default Stream",
+        "rtmpUrl": "Default RTMP URL",
+        "quality": "Default Quality",
+        "aspectRatio": "Default Aspect Ratio"
+      },
+      "theme": {
+        "title": "Tema",
+        "dark": "Dark Mode",
+        "light": "Light Mode"
+      },
+      "language": {
+        "title": "Bahasa / Language",
+        "select": "Pilih Bahasa",
+        "indonesian": "Bahasa Indonesia",
+        "english": "English"
+      },
+      "about": {
+        "title": "Tentang",
+        "description": "YouTube Live Stream Manager with 39 power features"
+      },
+      "localApi": {
+        "title": "Local REST API (F34)",
+        "enable": "Aktifkan Local REST API",
+        "port": "Port",
+        "status": {
+          "active": "Aktif",
+          "inactive": "Nonaktif"
+        },
+        "copy": "Copy",
+        "hint": "Kontrol Tubelive dari script/bot/tools lain via HTTP. Hanya accessible dari localhost."
+      },
+      "bitrateAlert": {
+        "title": "Bitrate Alert (F37)",
+        "subtitle": "Kirim notifikasi otomatis saat bitrate/FPS turun drastis.",
+        "minBitrate": "Min Bitrate (kbps)",
+        "minFps": "Min FPS",
+        "save": "Simpan Alert Config"
+      },
+      "save": "Simpan Settings",
+      "reset": "Reset Default"
+    },
+    "notifications": {
+      "telegram": {
+        "title": "Telegram Bot",
+        "enable": "Aktifkan notifikasi Telegram",
+        "botToken": "Bot Token",
+        "chatId": "Chat ID",
+        "test": "Test Kirim Pesan"
+      },
+      "discord": {
+        "title": "Discord Webhook",
+        "enable": "Aktifkan notifikasi Discord",
+        "webhookUrl": "Webhook URL",
+        "test": "Test Kirim Pesan"
+      },
+      "save": "Simpan Notifikasi"
+    },
+    "webhooks": {
+      "add": "Tambah Webhook Endpoint",
+      "url": "URL",
+      "events": "Events",
+      "secret": "Secret (HMAC, opsional)",
+      "addButton": "Tambah Webhook",
+      "active": "Webhooks Aktif"
+    },
+    "ytapi": {
+      "auth": {
+        "title": "Autentikasi YouTube",
+        "clientId": "Client ID",
+        "clientSecret": "Client Secret",
+        "connect": "Connect YouTube Account",
+        "notConnected": "Belum terhubung",
+        "hint": "Buat OAuth2 Client ID di Google Cloud Console dengan redirect URI: http://localhost:42813/oauth2callback"
+      },
+      "broadcasts": {
+        "title": "Broadcast Manager",
+        "refresh": "Refresh",
+        "create": "Buat Broadcast Baru",
+        "clickRefresh": "Klik Refresh untuk melihat broadcast."
+      },
+      "chatOverlay": {
+        "title": "Live Chat Overlay (F24)",
+        "subtitle": "Tampilkan chat YouTube di dalam stream via FFmpeg drawtext.",
+        "enable": "Aktifkan Chat Overlay",
+        "maxMessages": "Maks Pesan",
+        "position": {
+          "label": "Posisi",
+          "right": "Kanan",
+          "left": "Kiri"
+        },
+        "fontSize": "Font Size",
+        "start": "Mulai Chat Overlay",
+        "stop": "Stop",
+        "inactive": "Tidak aktif"
+      }
+    },
+    "hotkeys": {
+      "title": "Global Hotkeys",
+      "subtitle": "Hotkey bekerja bahkan saat window di-minimize. Klik Edit untuk mengubah kombinasi.",
+      "actions": {
+        "startStream": "Start Stream",
+        "stopAll": "Stop All",
+        "toggleWindow": "Toggle Window",
+        "saveClip": "Save Clip (F26)"
+      },
+      "current": "Kombinasi Saat Ini",
+      "edit": "Edit"
+    }
+  },
+  "modals": {
+    "addChannel": {
+      "title": "Tambah Channel",
+      "name": "Nama Channel",
+      "namePlaceholder": "Contoh: Channel Utama",
+      "rtmpUrl": "RTMP URL",
+      "streamKey": "Stream Key",
+      "streamKeyPlaceholder": "xxxx-xxxx-xxxx-xxxx",
+      "showHide": "Show/Hide",
+      "cancel": "Batal",
+      "save": "Simpan"
+    },
+    "addSchedule": {
+      "title": "Tambah Jadwal Stream",
+      "cancel": "Batal",
+      "save": "Simpan Jadwal"
+    },
+    "createPlaylist": {
+      "title": "Buat Playlist",
+      "cancel": "Batal",
+      "create": "Buat Playlist"
+    },
+    "saveTemplate": {
+      "title": "Simpan Template",
+      "name": "Nama Template",
+      "namePlaceholder": "Nama template...",
+      "cancel": "Batal",
+      "save": "Simpan"
+    },
+    "loadTemplate": {
+      "title": "Load Template",
+      "close": "Tutup"
+    },
+    "saveScene": {
+      "title": "Simpan Scene",
+      "name": "Nama Scene",
+      "namePlaceholder": "Contoh: Intro, Main Content, BRB...",
+      "hint": "Scene akan menyimpan: sumber video, kualitas, overlay, audio, BGM dari konfigurasi saat ini.",
+      "cancel": "Batal",
+      "save": "Simpan Scene"
+    },
+    "confirmClose": {
+      "title": "Stream Masih Berjalan",
+      "message": "Ada stream yang sedang aktif. Tutup dan hentikan semua?",
+      "cancel": "Batal",
+      "confirm": "Hentikan & Tutup"
+    },
+    "descTemplate": {
+      "title": "Template Deskripsi",
+      "name": "Nama Template",
+      "namePlaceholder": "Nama template...",
+      "body": "Body Template",
+      "bodyPlaceholder": "🔴 {title}\n📅 {date} pukul {time}\n📺 {channel}",
+      "variables": "Variabel",
+      "cancel": "Batal",
+      "save": "Simpan"
+    }
+  },
+  "buttons": {
+    "start": "Mulai",
+    "stop": "Stop",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "delete": "Hapus",
+    "edit": "Edit",
+    "close": "Tutup",
+    "refresh": "Refresh",
+    "browse": "Browse",
+    "copy": "Copy",
+    "test": "Test",
+    "export": "Export",
+    "import": "Import"
+  },
+  "messages": {
+    "success": {
+      "saved": "Berhasil disimpan",
+      "deleted": "Berhasil dihapus",
+      "started": "Berhasil dimulai",
+      "stopped": "Berhasil dihentikan",
+      "copied": "Berhasil disalin",
+      "exported": "Berhasil diekspor",
+      "imported": "Berhasil diimpor"
+    },
+    "error": {
+      "failed": "Gagal",
+      "notFound": "Tidak ditemukan",
+      "invalid": "Tidak valid",
+      "required": "Wajib diisi"
+    },
+    "confirm": {
+      "delete": "Yakin ingin menghapus?",
+      "stop": "Yakin ingin menghentikan?",
+      "clear": "Yakin ingin menghapus semua?"
+    }
+  },
+  "update": {
+    "available": "Update tersedia!",
+    "installNow": "Install Sekarang"
+  },
+  "colors": {
+    "white": "White",
+    "yellow": "Yellow",
+    "cyan": "Cyan"
+  },
+  "formats": {
+    "mp4": "MP4",
+    "mkv": "MKV",
+    "ts": "TS"
+  },
+  "quality": {
+    "preset_label": "Preset Kualitas",
+    "select_preset": "Pilih Preset",
+    "apply": "Terapkan",
+    "cores": "core",
+    "test_bandwidth": "Test Bandwidth",
+    "testing_bandwidth": "Mengetes...",
+    "preset_applied": "Preset '{preset}' berhasil diterapkan",
+    "preset_apply_failed": "Gagal menerapkan preset",
+    "preset_not_found": "Preset tidak ditemukan",
+    "preset_exported": "Preset berhasil diekspor",
+    "preset_imported": "Preset berhasil diimpor",
+    "export_failed": "Gagal mengekspor preset",
+    "import_failed": "Gagal mengimpor preset",
+    "no_preset_selected": "Tidak ada preset yang dipilih",
+    "comparison_failed": "Gagal memuat perbandingan",
+    "bandwidth_test_failed": "Test bandwidth gagal",
+    "wizard_failed": "Gagal memuat wizard",
+    "recommended_preset": "Preset yang direkomendasikan: {preset}",
+    "recommended_for_bandwidth": "Preset yang direkomendasikan untuk {speed} Mbps: {preset}",
+    "preset": {
+      "low": {
+        "name": "Rendah (480p)",
+        "description": "Kualitas dasar untuk koneksi internet lambat",
+        "usecase": "Internet lambat, streaming mobile"
+      },
+      "medium": {
+        "name": "Sedang (720p)",
+        "description": "Kualitas standar untuk internet moderat",
+        "usecase": "Streaming standar, internet moderat"
+      },
+      "high": {
+        "name": "Tinggi (1080p)",
+        "description": "Kualitas tinggi untuk koneksi internet bagus",
+        "usecase": "Streaming berkualitas tinggi, internet bagus"
+      },
+      "ultra": {
+        "name": "Ultra (1080p60)",
+        "description": "Kualitas profesional dengan 60 FPS",
+        "usecase": "Streaming profesional, internet sangat bagus"
+      },
+      "4k": {
+        "name": "4K (2160p)",
+        "description": "Kualitas premium 4K (memerlukan GPU)",
+        "usecase": "Streaming premium, internet fiber"
+      },
+      "custom": {
+        "name": "Kustom",
+        "description": "Konfigurasi kustom",
+        "usecase": "Konfigurasi manual"
+      }
+    },
+    "bandwidth": {
+      "video": "Bitrate Video",
+      "audio": "Bitrate Audio",
+      "total": "Total Bitrate",
+      "recommended": "Kecepatan Upload yang Direkomendasikan",
+      "download": "Kecepatan Download",
+      "upload": "Kecepatan Upload",
+      "latency": "Latensi",
+      "jitter": "Jitter"
+    },
+    "comparison": {
+      "title": "Perbandingan Preset Kualitas",
+      "preset": "Preset",
+      "resolution": "Resolusi",
+      "fps": "FPS",
+      "bitrate": "Bitrate",
+      "upload": "Upload Min",
+      "cpu": "Core CPU",
+      "ram": "RAM",
+      "gpu": "Perlu GPU",
+      "action": "Aksi"
+    },
+    "wizard": {
+      "title": "Wizard Setup Cepat",
+      "system_info": "Informasi Sistem",
+      "cpu": "CPU",
+      "ram": "RAM",
+      "gpu": "GPU",
+      "no_gpu": "GPU khusus tidak terdeteksi",
+      "recommendation": "Rekomendasi",
+      "recommended_preset": "Preset yang Direkomendasikan",
+      "alternatives": "Preset Alternatif",
+      "apply_and_close": "Terapkan & Tutup"
+    },
+    "reason": {
+      "cpu_sufficient": "CPU memenuhi persyaratan",
+      "cpu_insufficient": "CPU di bawah rekomendasi",
+      "ram_sufficient": "RAM memenuhi persyaratan",
+      "ram_insufficient": "RAM di bawah rekomendasi",
+      "gpu_available": "GPU tersedia untuk encoding hardware",
+      "gpu_required": "GPU diperlukan tapi tidak tersedia",
+      "bandwidth_sufficient": "Bandwidth memenuhi persyaratan",
+      "bandwidth_insufficient": "Bandwidth di bawah rekomendasi"
+    }
+  },
+  "health": {
+    "title": "Stream Health Dashboard",
+    "subtitle": "Real-time monitoring & diagnostics",
+    "exportReport": "Ekspor Laporan",
+    "thresholds": "Ambang Batas",
+    "monitorStream": "Monitor Stream:",
+    "noActiveStreams": "Tidak ada stream aktif",
+    "autoRefresh": "Auto-refresh",
+    "overallHealthScore": "Skor Kesehatan Keseluruhan",
+    "rating": {
+      "excellent": "Sangat Baik",
+      "good": "Baik",
+      "fair": "Cukup",
+      "poor": "Buruk"
+    },
+    "breakdown": {
+      "bitrateStability": "Stabilitas Bitrate",
+      "fpsStability": "Stabilitas FPS",
+      "droppedFrames": "Frame Terlewat",
+      "networkLatency": "Latensi Jaringan",
+      "systemResources": "Sumber Daya Sistem"
+    },
+    "alerts": {
+      "title": "Alert Aktif",
+      "noAlerts": "Tidak ada alert",
+      "droppedFrames": "Frame terlewat tinggi: {percent}%",
+      "lowBitrate": "Bitrate di bawah target: {bitrate} kbps",
+      "highLatency": "Latensi jaringan tinggi: {latency} ms",
+      "highCpu": "Penggunaan CPU tinggi: {cpu}%",
+      "packetLoss": "Packet loss tinggi: {loss}%",
+      "encoderOverload": "Encoder kelebihan beban: {load}%"
+    },
+    "suggestions": {
+      "reduceQuality": "Kurangi kualitas encoding atau bitrate",
+      "checkNetwork": "Periksa koneksi jaringan atau kurangi target bitrate",
+      "useCloserServer": "Periksa koneksi jaringan atau gunakan server lebih dekat",
+      "closeApps": "Tutup aplikasi lain atau gunakan hardware encoding",
+      "checkStability": "Periksa stabilitas jaringan",
+      "reduceImmediate": "Kurangi resolusi, FPS, atau bitrate segera"
+    },
+    "metrics": {
+      "stream": "Metrik Stream",
+      "network": "Metrik Jaringan",
+      "system": "Metrik Sistem",
+      "bitrate": "Bitrate",
+      "targetBitrate": "Target Bitrate",
+      "fps": "FPS",
+      "droppedFrames": "Frame Terlewat",
+      "uptime": "Waktu Aktif",
+      "dataSent": "Data Terkirim",
+      "latency": "Latensi",
+      "packetLoss": "Packet Loss",
+      "jitter": "Jitter",
+      "connectionStability": "Stabilitas Koneksi",
+      "cpuUsage": "Penggunaan CPU",
+      "ramUsage": "Penggunaan RAM",
+      "encoderLoad": "Beban Encoder"
+    },
+    "charts": {
+      "bitrateOverTime": "Bitrate Seiring Waktu",
+      "fpsOverTime": "FPS Seiring Waktu",
+      "networkLatency": "Latensi Jaringan",
+      "systemResources": "Sumber Daya Sistem"
+    },
+    "noStream": {
+      "title": "Tidak Ada Stream Aktif",
+      "message": "Mulai stream untuk memantau metrik kesehatannya"
+    },
+    "thresholdsModal": {
+      "title": "Ambang Batas Alert Kesehatan",
+      "description": "Konfigurasi ambang batas alert untuk pemantauan kesehatan stream",
+      "droppedFrames": "Ambang Batas Frame Terlewat (%)",
+      "droppedFramesHint": "Alert ketika frame terlewat melebihi persentase ini",
+      "bitrateStability": "Stabilitas Bitrate (%)",
+      "bitrateStabilityHint": "Alert ketika bitrate turun di bawah % dari target ini",
+      "latency": "Latensi Jaringan (ms)",
+      "latencyHint": "Alert ketika latensi melebihi nilai ini",
+      "cpuUsage": "Penggunaan CPU (%)",
+      "cpuUsageHint": "Alert ketika penggunaan CPU melebihi persentase ini",
+      "gpuUsage": "Penggunaan GPU (%)",
+      "gpuUsageHint": "Alert ketika penggunaan GPU melebihi persentase ini",
+      "packetLoss": "Packet Loss (%)",
+      "packetLossHint": "Alert ketika packet loss melebihi persentase ini",
+      "save": "Simpan Ambang Batas",
+      "cancel": "Batal"
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Selamat Datang di Tubelive!",
+      "message": "Selamat datang di Tubelive v4.1! Mari kami pandu Anda melalui fitur-fitur penting untuk memulai streaming dalam hitungan menit.",
+      "feature1": "Streaming multi-platform",
+      "feature2": "Preset kualitas",
+      "feature3": "Monitoring kesehatan stream",
+      "feature4": "Editor overlay",
+      "selectLanguage": "Pilih Bahasa:"
+    },
+    "steps": {
+      "welcome": {
+        "title": "Selamat Datang!",
+        "description": "Mari kita mulai dengan panduan singkat untuk membantu Anda memahami fitur-fitur utama Tubelive."
+      },
+      "platform": {
+        "title": "Koneksi Platform",
+        "description": "Tambahkan channel streaming Anda (YouTube, Facebook, atau Twitch). Klik tombol 'TAMBAH CHANNEL' untuk memulai."
+      },
+      "quality": {
+        "title": "Pilih Preset Kualitas",
+        "description": "Pilih preset kualitas yang sesuai dengan koneksi internet dan hardware Anda. Kami merekomendasikan preset berdasarkan sistem Anda."
+      },
+      "settings": {
+        "title": "Pengaturan Dasar",
+        "description": "Konfigurasikan kamera, mikrofon, dan folder output Anda di halaman Settings. Pastikan FFmpeg sudah terinstall."
+      },
+      "test": {
+        "title": "Tes Stream",
+        "description": "Siap untuk streaming! Klik tombol 'START LIVE' untuk memulai stream pertama Anda. Anda dapat memantau kesehatan stream secara real-time."
+      }
+    },
+    "buttons": {
+      "skip": "Lewati Tutorial",
+      "startTutorial": "Mulai Tutorial",
+      "next": "Selanjutnya",
+      "previous": "Sebelumnya",
+      "finish": "Selesai"
+    },
+    "messages": {
+      "completed": "Tutorial selesai! Anda siap untuk streaming.",
+      "skipped": "Tutorial dilewati. Anda dapat mengaksesnya kembali dari menu Help.",
+      "reset": "Status onboarding telah direset.",
+      "resetConfirm": "Apakah Anda yakin ingin mereset tutorial onboarding?"
+    },
+    "guide": {
+      "title": "Panduan Cepat",
+      "gettingStarted": {
+        "title": "Memulai",
+        "item1": "Install FFmpeg jika belum terinstall",
+        "item2": "Tambahkan channel streaming Anda",
+        "item3": "Pilih preset kualitas yang sesuai",
+        "item4": "Konfigurasikan pengaturan dasar"
+      },
+      "platformSetup": {
+        "title": "Setup Platform",
+        "item1": "Dapatkan Stream Key dari platform streaming Anda",
+        "item2": "Masukkan RTMP URL dan Stream Key",
+        "item3": "Simpan konfigurasi channel"
+      },
+      "qualitySettings": {
+        "title": "Pengaturan Kualitas",
+        "item1": "Gunakan preset yang direkomendasikan untuk sistem Anda",
+        "item2": "Sesuaikan bitrate berdasarkan kecepatan upload",
+        "item3": "Tes bandwidth sebelum streaming"
+      },
+      "basicStreaming": {
+        "title": "Streaming Dasar",
+        "item1": "Pilih sumber video (file, desktop, atau window)",
+        "item2": "Tambahkan overlay jika diperlukan",
+        "item3": "Klik START LIVE untuk memulai",
+        "item4": "Monitor kesehatan stream di dashboard"
+      },
+      "advancedFeatures": {
+        "title": "Fitur Lanjutan",
+        "item1": "Gunakan Simulcast untuk streaming ke multiple platform",
+        "item2": "Jadwalkan stream dengan Scheduler",
+        "item3": "Gunakan Scene Switcher untuk transisi mulus",
+        "item4": "Aktifkan Recording untuk menyimpan stream"
+      },
+      "troubleshooting": {
+        "title": "Troubleshooting",
+        "item1": "Periksa koneksi internet jika stream terputus",
+        "item2": "Kurangi bitrate jika terjadi buffering",
+        "item3": "Periksa log untuk error detail"
+      }
+    }
+  },
+  "common": {
+    "close": "Tutup",
+    "yes": "Ya",
+    "no": "Tidak",
+    "cancel": "Batal",
+    "ok": "OK"
+  },
+  "updater": {
+    "banner": {
+      "message": "Versi baru {version} tersedia!"
+    },
+    "checking": "Memeriksa pembaruan...",
+    "downloading": "Mengunduh pembaruan...",
+    "downloadComplete": "Pembaruan berhasil diunduh",
+    "ready": "Pembaruan {version} siap diinstal",
+    "installNow": "Install Sekarang",
+    "later": "Nanti",
+    "available": "Pembaruan {version} tersedia",
+    "upToDate": "Anda sudah menggunakan versi terbaru!",
+    "download": "Unduh",
+    "changelog": {
+      "title": "Yang Baru di"
+    },
+    "autoUpdate": {
+      "enabled": "Auto-update diaktifkan",
+      "disabled": "Auto-update dinonaktifkan"
+    },
+    "error": {
+      "check": "Gagal memeriksa pembaruan",
+      "download": "Gagal mengunduh pembaruan",
+      "install": "Gagal menginstal pembaruan",
+      "changelog": "Gagal memuat changelog",
+      "settings": "Gagal menyimpan pengaturan"
+    }
+  },
+  "notifications": {
+    "center": {
+      "title": "Notifikasi"
+    },
+    "filter": {
+      "all": "Semua",
+      "success": "Sukses",
+      "info": "Info",
+      "warning": "Peringatan",
+      "error": "Error"
+    },
+    "markAllRead": "Tandai Semua Dibaca",
+    "clearAll": "Hapus Semua",
+    "empty": "Tidak ada notifikasi",
+    "allRead": "Semua notifikasi ditandai sudah dibaca",
+    "cleared": "Semua notifikasi dihapus",
+    "confirmClearAll": "Apakah Anda yakin ingin menghapus semua notifikasi?",
+    "time": {
+      "justNow": "Baru saja",
+      "minutesAgo": "{minutes} menit lalu",
+      "hoursAgo": "{hours} jam lalu"
+    }
+  },
+  "recovery": {
+    "emergencyStop": {
+      "button": "STOP DARURAT",
+      "confirm": "Apakah Anda yakin ingin menghentikan semua stream secara darurat? Ini akan segera menghentikan semua streaming dan recording."
+    },
+    "crash": {
+      "title": "Aplikasi Crash",
+      "message": "Aplikasi crash pada sesi terakhir. Apakah Anda ingin memulihkan pengaturan sebelumnya?",
+      "recover": "Ya, Pulihkan",
+      "dismiss": "Tidak, Mulai Baru"
+    },
+    "streamState": {
+      "title": "Stream Sebelumnya Terdeteksi",
+      "message": "Stream masih aktif saat aplikasi ditutup. Apakah Anda ingin memulihkannya?",
+      "platform": "Platform",
+      "duration": "Durasi",
+      "restore": "Pulihkan Stream",
+      "dismiss": "Tidak, Terima Kasih"
+    },
+    "reconnect": {
+      "title": "Menyambung Kembali...",
+      "attempt": "Percobaan",
+      "of": "dari",
+      "nextAttempt": "Percobaan berikutnya dalam"
+    },
+    "backup": {
+      "title": "Manajer Backup",
+      "description": "Backup otomatis dibuat setiap 5 menit selama stream aktif. Anda juga dapat membuat backup manual.",
+      "create": "Buat Backup",
+      "restore": "Pulihkan",
+      "delete": "Hapus",
+      "noBackups": "Belum ada backup",
+      "loading": "Memuat backup...",
+      "labelPrompt": "Masukkan label untuk backup:",
+      "restoreConfirm": "Apakah Anda yakin ingin memulihkan backup ini? Pengaturan saat ini akan ditimpa.",
+      "deleteConfirm": "Apakah Anda yakin ingin menghapus backup ini?"
+    },
+    "messages": {
+      "reconnected": "✅ Stream tersambung kembali (percobaan {attempts})",
+      "reconnectFailed": "❌ Gagal menyambung kembali setelah {attempts} percobaan",
+      "emergencyStopped": "⚠️ Stop darurat dijalankan - semua stream dihentikan",
+      "backupCreated": "💾 Backup berhasil dibuat",
+      "backupFailed": "❌ Gagal membuat backup",
+      "restored": "✅ Pengaturan berhasil dipulihkan",
+      "restoreFailed": "❌ Gagal memulihkan backup",
+      "backupDeleted": "🗑️ Backup berhasil dihapus",
+      "deleteFailed": "❌ Gagal menghapus backup",
+      "sessionRestored": "ℹ️ Sesi stream dipulihkan",
+      "error": "❌ Terjadi kesalahan"
+    }
+  }
+}
